@@ -153,6 +153,10 @@
   .toc li { margin: 2px 0; }
   .toc .num { color: var(--link); margin-right: 6px; }
   .toc ol ol { padding-left: 18px; }
+  .toc .num a, .sec .n a { color: inherit; text-decoration: none; }
+  .toc .num a:hover, .sec .n a:hover { text-decoration: underline; }
+  html { scroll-behavior: smooth; }
+  .sec, .toc, .footnotes p { scroll-margin-top: 12px; }
 
   /* ===== 섹션 ===== */
   h2.sec {
@@ -380,7 +384,7 @@
   </aside>
 
   <!-- ===== 목차 ===== -->
-  <nav class="toc">
+  <nav class="toc" id="toc">
     <div class="toc-title">목차</div>
     <ol>
       <li><span class="num">1.</span><a href="#s1">개요</a></li>
@@ -892,7 +896,7 @@
       <li><b>채원:</b> 중국어를 할 줄 알며, 특기는 요리와 베이킹이다. 라온의 보컬 선생님이기도 해서, 잘 들어 보면 둘의 보컬 스타일이 비슷하다. 하루를 너무 귀여워해서 휴대폰 배경화면이 하루 사진이다.<sup class="fn"><a href="#fn10" id="r10" title="그래서 라온이 질투한다고 한다.">[10]</a></sup></li>
       <li><b>유나:</b> 한국·미국 복수국적자로 한국어와 영어 모두 능통하다. MBTI는 INFJ지만 팀 내에서 가장 E 같은 멤버로 불린다. 멤버 중 손꼽히게 잘 먹어서 라면을 최대 3개까지 먹을 수 있다.</li>
       <li><b>하루:</b> 이름은 일본어로 봄(春)을 뜻하며, 그룹도 벚꽃 시즌에 데뷔했다. 입사 첫날 회사에서 길을 잃어 지나가던 사람을 붙잡고 일본어로 엘리베이터 위치를 물었는데, 그 사람이 마침 히나여서 무사히 길을 찾았다고 한다. 위버스에 #하루의하루 태그로 매일 셀카를 올리고 있다.</li>
-      <li><b>라온:</b> "안녕하세요! 유스온의 막내 온! 라온입니다!"라는 자기소개 멘트를 밀고 있다.</li>
+      <li><b>라온:</b> "안녕하세요! 유스온의 막내 온! 라온입니다!"라는 자기소개 멘트를 밀고 있다. 말이 굉장히 빠르다. 사진을 굉장히 잘 찍어서 멤버들의 사진을 자주 찍어 준다.</li>
     </ul>
     <div class="wt-wrap"><table class="wt">
       <tr class="head"><th>멤버</th><th>예원</th><th>서아</th><th>히나</th><th>채원</th><th>유나</th><th>하루</th><th>라온</th></tr>
@@ -951,6 +955,27 @@
     }
   }
   window.addEventListener('hashchange', function () { openTo(location.hash.slice(1)); });
+  if (location.hash) openTo(location.hash.slice(1));
+
+  // 목차: 번호와 제목 모두 해당 섹션으로 이동 (접혀 있으면 먼저 펼침)
+  document.querySelectorAll('.toc li').forEach(function (li) {
+    var a = li.querySelector(':scope > a'), num = li.querySelector(':scope > .num');
+    if (!a || !num) return;
+    var na = document.createElement('a');
+    na.href = a.getAttribute('href'); na.textContent = num.textContent;
+    num.textContent = ''; num.appendChild(na);
+  });
+  document.querySelectorAll('.toc a').forEach(function (a) {
+    a.addEventListener('click', function () { openTo(a.getAttribute('href').slice(1)); });
+  });
+
+  // 섹션 제목의 번호를 누르면 목차로 돌아가기 (나무위키 방식)
+  document.querySelectorAll('h2.sec .n, h3.sec .n').forEach(function (n) {
+    var a = document.createElement('a');
+    a.href = '#toc'; a.title = '목차로'; a.textContent = n.textContent;
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    n.textContent = ''; n.appendChild(a);
+  });
 </script>
 </body>
 </html>
