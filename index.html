@@ -110,6 +110,10 @@
     background: var(--brand); text-align: center; padding: 10px; font-weight: 700;
   }
   .infobox-head .main { font-size: 20px; color: var(--brand-navy); }
+  .infobox-logo { display: block; width: 100%; height: auto; background: #FFFFFF; }
+  .infobox-head.has-logo { padding: 0 0 8px; }
+  .infobox-head.has-logo .main { display: none; }
+  .infobox-head.has-logo .sub { padding-top: 7px; }
   .infobox-head .sub { font-size: 13px; color: var(--brand-navy); opacity: .8; }
   .infobox table { width: 100%; border-collapse: collapse; }
   .infobox th, .infobox td { padding: 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
@@ -183,7 +187,7 @@
   table.wt tr.head th { background: var(--brand); font-weight: 700; }
   table.wt td.c { text-align: center; }
   .wt-wrap { overflow-x: auto; }
-  /* 11. 멤버 간 케미 매트릭스 */
+  /* 2.1 멤버 간 케미 매트릭스 */
   table.wt.chem { width: auto; min-width: 100%; table-layout: fixed; }
   table.wt.chem th, table.wt.chem td { text-align: center; vertical-align: middle; white-space: nowrap; font-weight: 700; padding: 10px 6px; }
   table.wt.chem tr.head th, table.wt.chem tr > th:first-child { background: var(--brand); color: var(--brand-navy); }
@@ -207,6 +211,11 @@
   .grid-2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto 12px; }
   .grid-5 { grid-template-columns: repeat(5, 1fr); }
   .mood-main { max-width: 480px; margin: 0 auto 14px; }
+  /* 3.1 로고 */
+  .logo-fig { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 28px 16px; margin: 10px 0 14px; }
+  .logo-fig .ph { max-width: 480px; margin: 0 auto; background: transparent; border: 0; border-radius: 0; }
+  .logo-fig .ph img { height: auto; object-fit: contain; }
+  .logo-fig .ph.missing { min-height: 160px; background: var(--brand-soft); border: 1px dashed #9DB9D6; border-radius: 6px; }
   .film { max-width: 640px; margin: 10px auto 16px; }
   .grid-2.thumbs { max-width: none; }
 
@@ -234,7 +243,7 @@
   .player audio { width: 100%; margin-top: 8px; }
   .player .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
-  /* ===== 데뷔곡 카드 (6.1) ===== */
+  /* ===== 데뷔곡 카드 (5.1) ===== */
   .song { border: 1px solid var(--brand); border-radius: 8px; overflow: hidden; margin: 10px 0 16px; background: var(--surface); }
   .song-media { display: flex; gap: 16px; align-items: center; padding: 16px; background: var(--brand-navy); color: var(--brand-white); }
   .song-media .song-cover { width: 150px; flex: none; margin: 0; border-radius: 6px; overflow: hidden; }
@@ -347,15 +356,16 @@
     <table>
       <tr><th>멤버</th><td><a href="#m-yewon">예원</a> · <a href="#m-seoa">서아</a> · <a href="#m-hina">히나</a> · <a href="#m-chaewon">채원</a> · <a href="#m-yuna">유나</a> · <a href="#m-haru">하루</a> · <a href="#m-raon">라온</a></td></tr>
       <tr><th>음반</th><td><a href="#s5">『TICKET TO DREAMING』</a></td></tr>
-      <tr><th>데뷔곡</th><td><a href="#s6">Ready, Set, Go!</a></td></tr>
-      <tr><th>콘텐츠</th><td><a href="#s9-2">CHANNEL:ON</a> · <a href="#s9-2">YOUTH:OFF</a></td></tr>
-      <tr><th>관련 문서</th><td><a href="#s10">YOUNIZ</a> · <a href="#s11">멤버 간 케미</a> · SKYLINE</td></tr>
+      <tr><th>데뷔곡</th><td><a href="#s5-1">Ready, Set, Go!</a></td></tr>
+      <tr><th>콘텐츠</th><td><a href="#s7-2">CHANNEL:ON</a> · <a href="#s7-2">YOUTH:OFF</a></td></tr>
+      <tr><th>관련 문서</th><td><a href="#s8-1">YOUNIZ</a> · <a href="#s2-1">멤버 간 케미</a> · SKYLINE</td></tr>
     </table>
   </details>
 
   <!-- ===== 정보 상자 ===== -->
   <aside class="infobox">
     <div class="infobox-head">
+      <img class="infobox-logo" src="images/logo_white.png" alt="YOUTH:ON 로고" onload="this.parentElement.classList.add('has-logo')" onerror="this.remove()">
       <div class="main">YOUTH:ON</div>
       <div class="sub">유스온 | ユースオン</div>
     </div>
@@ -388,46 +398,54 @@
     <div class="toc-title">목차</div>
     <ol>
       <li><span class="num">1.</span><a href="#s1">개요</a></li>
-      <li><span class="num">2.</span><a href="#s2">멤버</a></li>
+      <li><span class="num">2.</span><a href="#s2">멤버</a>
+        <ol>
+          <li><span class="num">2.1.</span><a href="#s2-1">멤버 간 케미</a></li>
+        </ol>
+      </li>
       <li><span class="num">3.</span><a href="#s3">상징</a>
         <ol>
-          <li><span class="num">3.1.</span><a href="#s3-1">그룹명</a></li>
-          <li><span class="num">3.2.</span><a href="#s3-2">인사말</a></li>
-          <li><span class="num">3.3.</span><a href="#s3-3">공식 색</a></li>
+          <li><span class="num">3.1.</span><a href="#s3-1">로고</a></li>
+          <li><span class="num">3.2.</span><a href="#s3-2">그룹명</a></li>
+          <li><span class="num">3.3.</span><a href="#s3-3">인사말</a></li>
+          <li><span class="num">3.4.</span><a href="#s3-4">공식 색</a></li>
         </ol>
       </li>
-      <li><span class="num">4.</span><a href="#s4">콘셉트</a></li>
-      <li><span class="num">5.</span><a href="#s5">음반</a></li>
-      <li><span class="num">6.</span><a href="#s6">데뷔곡</a>
+      <li><span class="num">4.</span><a href="#s4">콘셉트</a>
         <ol>
-          <li><span class="num">6.1.</span><a href="#s6-1">Ready, Set, Go!</a></li>
-          <li><span class="num">6.2.</span><a href="#s6-2">음악 스타일</a></li>
-          <li><span class="num">6.3.</span><a href="#s6-3">곡 구조와 파트 분배</a></li>
+          <li><span class="num">4.1.</span><a href="#s4-1">타깃과 포지셔닝</a></li>
         </ol>
       </li>
-      <li><span class="num">7.</span><a href="#s7">비주얼과 스타일링</a>
+      <li><span class="num">5.</span><a href="#s5">음반</a>
         <ol>
-          <li><span class="num">7.1.</span><a href="#s7-1">데뷔 콘셉트</a></li>
-          <li><span class="num">7.2.</span><a href="#s7-2">의상</a></li>
-          <li><span class="num">7.3.</span><a href="#s7-3">무드보드</a></li>
+          <li><span class="num">5.1.</span><a href="#s5-1">Ready, Set, Go!</a></li>
+          <li><span class="num">5.2.</span><a href="#s5-2">음악 스타일</a></li>
+          <li><span class="num">5.3.</span><a href="#s5-3">곡 구조와 파트 분배</a></li>
         </ol>
       </li>
-      <li><span class="num">8.</span><a href="#s8">무대</a></li>
-      <li><span class="num">9.</span><a href="#s9">활동</a>
+      <li><span class="num">6.</span><a href="#s6">비주얼과 스타일링</a>
         <ol>
-          <li><span class="num">9.1.</span><a href="#s9-1">데뷔 프로모션</a></li>
-          <li><span class="num">9.2.</span><a href="#s9-2">자체 콘텐츠</a></li>
-          <li><span class="num">9.3.</span><a href="#s9-3">해외 활동</a></li>
+          <li><span class="num">6.1.</span><a href="#s6-1">데뷔 콘셉트</a></li>
+          <li><span class="num">6.2.</span><a href="#s6-2">의상</a></li>
+          <li><span class="num">6.3.</span><a href="#s6-3">무드보드</a></li>
+          <li><span class="num">6.4.</span><a href="#s6-4">무대</a></li>
         </ol>
       </li>
-      <li><span class="num">10.</span><a href="#s10">팬덤</a>
+      <li><span class="num">7.</span><a href="#s7">활동</a>
         <ol>
-          <li><span class="num">10.1.</span><a href="#s10-1">YOUNIZ</a></li>
-          <li><span class="num">10.2.</span><a href="#s10-2">팬 소통</a></li>
+          <li><span class="num">7.1.</span><a href="#s7-1">데뷔 프로모션</a></li>
+          <li><span class="num">7.2.</span><a href="#s7-2">자체 콘텐츠</a></li>
+          <li><span class="num">7.3.</span><a href="#s7-3">숏폼 챌린지</a></li>
+          <li><span class="num">7.4.</span><a href="#s7-4">해외 활동</a></li>
         </ol>
       </li>
-      <li><span class="num">11.</span><a href="#s11">멤버 간 케미</a></li>
-      <li><span class="num">12.</span><a href="#s12">여담</a></li>
+      <li><span class="num">8.</span><a href="#s8">팬덤</a>
+        <ol>
+          <li><span class="num">8.1.</span><a href="#s8-1">YOUNIZ</a></li>
+          <li><span class="num">8.2.</span><a href="#s8-2">팬 소통</a></li>
+        </ol>
+      </li>
+      <li><span class="num">9.</span><a href="#s9">여담</a></li>
     </ol>
   </nav>
 
@@ -435,7 +453,7 @@
   <h2 class="sec" id="s1"><span class="n">1.</span>개요<span class="edit">[편집]</span></h2>
   <div class="sec-body">
     <p><b>YOUTH:ON</b>(유스온)은 SKYLINE 소속의 7인조 걸그룹으로, 2027년 3월 22일 첫 번째 미니 앨범 『TICKET TO DREAMING』으로 데뷔했다. 멤버는 한국인 4명, 한국·미국 복수국적자 1명, 일본인 2명으로 구성되어 있다.</p>
-    <p>지금의 K-pop에는 새로운 4·5세대 아이돌은 많지만, <b>2·3세대 아이돌의 감성을 그리워하는 사람들을 위한 그룹</b>은 거의 없다. YOUTH:ON은 이 빈자리에서 출발한 그룹으로, 강한 보컬과 기승전결이 뚜렷한 곡, 확실한 포지션과 팀워크라는 2·3세대의 장점을 5세대의 스타일과 활동 방식으로 다시 만든다.</p>
+    <p>지금의 K-pop에는 새로운 4·5세대 아이돌은 많지만, <b>2·3세대 아이돌의 감성을 그리워하는 사람들을 위한 그룹</b>은 거의 없다. YOUTH:ON은 이 빈자리에서 출발한 그룹으로, 강한 보컬과 기승전결이 뚜렷한 곡, 확실한 포지션과 팀워크라는 2·3세대의 장점을 4·5세대의 스타일과 활동 방식으로 다시 만든다.</p>
     <p>그룹이 지향하는 비전은 한 문장으로 요약된다.</p>
     <blockquote class="wq">“모두가 마음 속에 간직하고 있는 청춘의 시기, 그 아름다움을 다시 한 번”</blockquote>
   </div>
@@ -508,7 +526,7 @@
           <tr><th>본명</th><td>히노모리 하루 (日野森春)</td></tr>
           <tr><th>포지션</th><td>메인댄서</td></tr>
           <tr><th>별명</th><td>하룽이, 댄싱모찌</td></tr>
-          <tr><th>소개</th><td>댄스 브레이크를 이끄는 메인댄서. 디저트를 좋아하는 사랑둥이 막내. 자체 컨텐츠 CHANNEL:ON의 마술사로 불린다.<sup class="fn"><a href="#fn3" id="r3" title="하루(はる)는 일본어로 봄(春)을 뜻한다. 그룹은 벚꽃 시즌에 맞춰 데뷔했다.">[3]</a></sup></td></tr>
+          <tr><th>소개</th><td>댄스 브레이크를 이끄는 메인댄서. 디저트를 좋아하는 사랑둥이 막내. 자체 콘텐츠 CHANNEL:ON의 마술사로 불린다.<sup class="fn"><a href="#fn3" id="r3" title="하루(はる)는 일본어로 봄(春)을 뜻한다. 그룹은 벚꽃 시즌에 맞춰 데뷔했다.">[3]</a></sup></td></tr>
         </table></div>
         <div class="wt-wrap"><table class="wt profile">
           <tr class="head"><th colspan="2">라온 LAON</th></tr>
@@ -519,22 +537,49 @@
         </table></div>
       </div>
     </details>
+
+    <h3 class="sec" id="s2-1"><span class="n">2.1.</span>멤버 간 케미<span class="edit">[편집]</span></h3>
+    <div class="sec-body">
+      <p>멤버 사이의 관계와 조합은 자체 예능 CHANNEL:ON과 위버스 라이브를 통해 주로 드러나며, 팬들이 그룹에 오래 머무르게 만드는 중요한 콘텐츠다. 무대 위의 조합(파트·포지션)과 무대 밖의 조합(나이·국적)이 겹치도록 짜여 있다.</p>
+      <p>아래 표는 두 멤버 조합마다 팬들이 부르는 애칭이다. 가로줄과 세로줄이 만나는 칸을 보면 된다.</p>
+      <details class="fold">
+        <summary>[ 펼치기 · 접기 ]</summary>
+        <div style="padding:4px 14px 2px">
+          <div class="wt-wrap"><table class="wt chem">
+            <tr class="head"><th>YOUTH:ON</th><th>예원</th><th>서아</th><th>히나</th><th>채원</th><th>유나</th><th>하루</th><th>라온</th></tr>
+            <tr><th>예원</th><td class="self"><img src="images/members/yewon.jpg" alt="예원"></td><td>힐링즈<sup class="fn"><a href="#fn4" id="r4" title="위버스 라이브에서 서아가 “예원이는 제 힐링이죠”라고 말한 것에서 유래했다.">[4]</a></sup></td><td>영원히즈</td><td>투원즈</td><td>유치원즈</td><td>1일즈</td><td>맏막즈</td></tr>
+            <tr><th>서아</th><td>힐링즈</td><td class="self"><img src="images/members/seoa.jpg" alt="서아"></td><td>서히즈</td><td>메보즈</td><td>우유즈</td><td>루아즈</td><td>아라즈</td></tr>
+            <tr><th>히나</th><td>영원히즈</td><td>서히즈</td><td class="self"><img src="images/members/hina.jpg" alt="히나"></td><td>채나즈</td><td>나나즈</td><td>히루즈</td><td>히나온즈</td></tr>
+            <tr><th>채원</th><td>투원즈</td><td>메보즈</td><td>채나즈</td><td class="self"><img src="images/members/chaewon.jpg" alt="채원"></td><td>핫초코즈<sup class="fn"><a href="#fn5" id="r5" title="위버스 라이브에서 유나가 “채원이 되게 아이스 아메리카노 마실 것 같은 이미지인데 매일 핫초코 마셔요. 그래서 제가 뺏어 먹어요”라고 한 것에서 유래했다.">[5]</a></sup></td><td>원하즈</td><td>워니오니</td></tr>
+            <tr><th>유나</th><td>유치원즈</td><td>우유즈</td><td>나나즈</td><td>핫초코즈</td><td class="self"><img src="images/members/yuna.jpg" alt="유나"></td><td>유루즈</td><td>유온즈</td></tr>
+            <tr><th>하루</th><td>1일즈</td><td>루아즈</td><td>히루즈</td><td>원하즈</td><td>유루즈</td><td class="self"><img src="images/members/haru.jpg" alt="하루"></td><td>막내즈</td></tr>
+            <tr><th>라온</th><td>맏막즈</td><td>아라즈</td><td>히나온즈</td><td>워니오니</td><td>유온즈</td><td>막내즈</td><td class="self"><img src="images/members/raon.jpg" alt="라온"></td></tr>
+          </table></div>
+        </div>
+      </details>
+    </div>
   </div>
 
   <!-- ===== 3. 상징 ===== -->
   <h2 class="sec" id="s3"><span class="n">3.</span>상징<span class="edit">[편집]</span></h2>
   <div class="sec-body">
 
-    <h3 class="sec" id="s3-1"><span class="n">3.1.</span>그룹명<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s3-1"><span class="n">3.1.</span>로고<span class="edit">[편집]</span></h3>
     <div class="sec-body">
-      <p><b>YOUTH:ON</b>(유스온)은 청춘을 뜻하는 <b>YOUTH</b>와 ‘켜다’를 뜻하는 <b>ON</b>의 합성어로, 모든 사람들의 마음 속에 있는 청춘을 다시 켠다는 의미를 담았다. ON은 한국어의 ‘따뜻할 <b>온(溫)</b>’으로도 읽혀, 따뜻한 청춘이라는 뜻도 함께 가진다.<sup class="fn"><a href="#fn4" id="r4" title="가운데의 쌍점(:)은 전원 스위치의 ON 표시처럼 보이도록 넣은 것으로, 로고에서도 그대로 쓰인다.">[4]</a></sup></p>
+      <figure class="logo-fig"><div class="ph logo-ph" data-file="images/logo_white.png"><img src="images/logo_white.png" alt="YOUTH:ON 로고" onerror="this.parentElement.classList.add('missing')"></div></figure>
+      <p>공식 색인 낸터킷 브리즈 계열로 그룹명 YOUTH:ON을 표현한 로고. 'ON' 부분은 켜진 스위치 모양으로 디자인해, 꺼져 있던 청춘을 다시 켠다는 그룹명의 의미를 담았다. 로고를 감싸는 궤도 선과 반짝이는 별은 키워드인 '꿈'을 나타낸다.</p>
     </div>
 
-    <h3 class="sec" id="s3-2"><span class="n">3.2.</span>인사말<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s3-2"><span class="n">3.2.</span>그룹명<span class="edit">[편집]</span></h3>
+    <div class="sec-body">
+      <p><b>YOUTH:ON</b>(유스온)은 청춘을 뜻하는 <b>YOUTH</b>와 ‘켜다’를 뜻하는 <b>ON</b>의 합성어로, 모든 사람들의 마음 속에 있는 청춘을 다시 켠다는 의미를 담았다. ON은 한국어의 ‘따뜻할 <b>온(溫)</b>’으로도 읽혀, 따뜻한 청춘이라는 뜻도 함께 가진다.<sup class="fn"><a href="#fn6" id="r6" title="가운데의 쌍점(:)은 전원 스위치의 ON 표시처럼 보이도록 넣은 것으로, 로고에서도 그대로 쓰인다.">[6]</a></sup></p>
+    </div>
+
+    <h3 class="sec" id="s3-3"><span class="n">3.3.</span>인사말<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <div class="greeting">
         <div class="line">“Ready, Set, YOUTH:ON! 안녕하세요, 유스온입니다!”</div>
-        <div class="sub">YOUTH:ON에서 OK 손모양 제스처를 눈에 가까이 대고 스위치를 켜는 듯한 동작</div>
+        <div class="sub">'YOUTH:ON'에서는 OK 손 모양을 눈가에 대고 스위치를 켜는 듯한 동작을 한다.</div>
       </div>
       <p>데뷔곡의 출발 신호 “Ready, Set, Go!”의 마지막 단어를 그룹명으로 바꾼 인사말이다. "Ready, Set" 부분은 주로 리더 예원이, 나머지 부분은 모든 멤버가 함께 외치며 인사한다. 해외 활동에서는 앞부분을 그대로 두고 뒷부분만 현지 언어로 바꾼다.</p>
       <div class="wt-wrap"><table class="wt">
@@ -545,7 +590,7 @@
       </table></div>
     </div>
 
-    <h3 class="sec" id="s3-3"><span class="n">3.3.</span>공식 색<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s3-4"><span class="n">3.4.</span>공식 색<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <p>공식 색은 맑은 봄 하늘을 닮은 <b>낸터킷 브리즈</b>(#B7D1EA)다. 보조 색인 드리밍 스카이(#D1E5F5)와 데이 라이트(#FFFFFF)는 데뷔 콘셉트의 하늘과 하얀 셔츠를 나타낸다. 콘셉트가 바뀌어도 이 색 조합은 그룹의 색깔로 유지된다.</p>
       <div class="palette">
@@ -563,13 +608,23 @@
     <div class="wt-wrap"><table class="wt">
       <tr class="head"><th style="width:24%">구분</th><th>내용</th></tr>
       <tr><td class="c"><b>2·3세대에서<br>가져온 것</b></td><td>탄탄한 보컬, 칼군무를 기반으로 한 퍼포먼스, 기승전결이 뚜렷한 곡 구조, 확실한 포지션과 팀워크, 모두가 공감할 수 있는 노래</td></tr>
-      <tr><td class="c"><b>2·3세대에서<br>바꾼 것</b></td><td>포지션에 따른 극단적인 파트 분배 → 포지션은 분명하되 모든 멤버가 탄탄한 실력을 기반으로 비슷한 분량의 파트를 가짐<br>팬 소통 방식의 한계 → 위버스 DM과 라이브를 중심으로 한 잦은 소통, 다양한 자체 컨텐츠로 팬들과의 거리감을 좁힘<br>해외 전략 부족 → 다국적 멤버를 활용한 해외 시장 공략</td></tr>
+      <tr><td class="c"><b>2·3세대에서<br>바꾼 것</b></td><td>포지션에 따른 극단적인 파트 분배 → 포지션은 분명하되 모든 멤버가 탄탄한 실력을 기반으로 비슷한 분량의 파트를 가짐<br>팬 소통 방식의 한계 → 위버스 DM과 라이브를 중심으로 한 잦은 소통, 다양한 자체 콘텐츠로 팬들과의 거리감을 좁힘<br>해외 전략 부족 → 다국적 멤버를 활용한 해외 시장 공략</td></tr>
       <tr><td class="c"><b>4·5세대에서<br>가져온 것</b></td><td>자체 콘텐츠를 활용한 유튜브 공략, 콘셉트가 바뀌어도 유지되는 그룹의 색깔, 해외 시장 공략, 다양한 팬 소통</td></tr>
     </table></div>
     <div class="wt-wrap"><table class="wt">
       <tr><th style="width:24%">키워드</th><td>청춘 · 밝음 · 꿈</td></tr>
       <tr><th>분위기</th><td>청순하고 맑은, 봄날 학교의 청량함</td></tr>
     </table></div>
+
+    <h3 class="sec" id="s4-1"><span class="n">4.1.</span>타깃과 포지셔닝<span class="edit">[편집]</span></h3>
+    <div class="sec-body">
+      <div class="wt-wrap"><table class="wt">
+        <tr><th style="width:24%">주 타깃</th><td>2·3세대 아이돌을 보며 자란 20~30대</td></tr>
+        <tr><th>확장 타깃</th><td>지금 청춘을 보내고 있는 10대를 포함해, 청춘을 지나왔거나 지나고 있는 모든 사람</td></tr>
+        <tr><th>해외 타깃</th><td>일본. 청순한 콘셉트의 K-pop이 좋은 반응을 얻고 있는 시장으로, 아일릿의 일본 오리지널 곡 'Almond Chocolate'은 일본 영화 주제가로 쓰여 일본 내 스트리밍 1억 회를 넘었다.<sup class="fn"><a href="#fn7" id="r7" title="'Almond Chocolate'은 일본 영화 『顔だけじゃ好きになりません』의 주제가로, 2025년 8월 일본레코드협회 스트리밍 골드 인증을 받았고 2026년 3월 일본 내 누적 스트리밍 1억 회를 넘었다. 출처: 스포츠경향(2026.03.11), 아시아경제(2025.08.28)">[7]</a></sup> 청춘을 배경으로 한 애니메이션이 꾸준히 인기를 얻는다는 점도 YOUTH:ON의 콘셉트와 맞닿아 있다.</td></tr>
+      </table></div>
+      <p>다른 그룹의 노스탤지어가 1990년대나 Y2K처럼 직접 겪지 않은 시대의 감성을 빌려 왔다면, YOUTH:ON은 우리가 모두 기억하는 2010년대, 2·3세대 아이돌과 함께한 그 시절의 청춘을 불러온다는 점에서 다르다.</p>
+    </div>
   </div>
 
   <!-- ===== 5. 음반 ===== -->
@@ -591,13 +646,8 @@
       </table></div>
     </div>
     <p>앨범명 『TICKET TO DREAMING』은 꿈으로 떠나는 여행의 티켓을 뜻한다. 앨범 커버는 벚꽃이 핀 학교 운동장 앞 책상 위에 놓인 기차표와 여행 가방, 종이비행기로 이 여행의 출발을 표현했다.</p>
-  </div>
 
-  <!-- ===== 6. 데뷔곡 ===== -->
-  <h2 class="sec" id="s6"><span class="n">6.</span>데뷔곡<span class="edit">[편집]</span></h2>
-  <div class="sec-body">
-
-    <h3 class="sec" id="s6-1"><span class="n">6.1.</span>Ready, Set, Go!<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s5-1"><span class="n">5.1.</span>Ready, Set, Go!<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <div class="song">
         <div class="song-media">
@@ -613,7 +663,7 @@
         <div class="song-head">
           <div class="song-title">Ready, Set, Go!</div>
           <div class="song-chips"><span class="song-chip">타이틀곡</span><span class="song-chip">2027.03.22</span><span class="song-chip">아이돌 팝 · 신스팝</span><span class="song-chip">140 BPM</span></div>
-          <p class="song-desc">YOUTH:ON의 1st Mini Album 『TICKET TO DREAMING』 타이틀곡. 출발 신호인 <b>“Ready, Set, Go!”</b>와 함께 꿈을 향해 달려 나가는 <b>청춘의 첫 장면</b>을 봄날 운동회처럼 활기차게 그린 곡이다. 맑고 청순한 보컬으로 가득찬 노래이며, 2·3세대 걸그룹처럼 <b>기승전결</b>이 뚜렷하다. <span class="m ro">라온</span>의 목소리로 문을 연 곡은 브릿지에서 <span class="m ro">라온</span>과 <span class="m yn">유나</span>가 “언젠가 오늘이 그리워질 때 / 지금의 우리를 기억해 줄래”로 감정을 쌓고, <span class="m sa">서아</span>의 고음을 지나 한 키 올라간 마지막 후렴에서 <b>일곱 명의 유니즌</b>과 <span class="m sa">서아</span>·<span class="m cw">채원</span>의 애드리브로 터진다. 지금 이 순간이 언젠가 그리운 과거가 된다는 노스탤지어가 곡 전체에 깔려 있어, “아, 이게 아이돌이었지”라는 그룹의 비전을 가장 직접적으로 들려준다.</p>
+          <p class="song-desc">YOUTH:ON의 1st Mini Album 『TICKET TO DREAMING』 타이틀곡. 출발 신호인 <b>“Ready, Set, Go!”</b>와 함께 꿈을 향해 달려 나가는 <b>청춘의 첫 장면</b>을 봄날 운동회처럼 활기차게 그린 곡이다. 맑고 청순한 보컬로 가득찬 노래이며, 2·3세대 걸그룹처럼 <b>기승전결</b>이 뚜렷하다. <span class="m ro">라온</span>의 목소리로 문을 연 곡은 브릿지에서 <span class="m ro">라온</span>과 <span class="m yn">유나</span>가 “언젠가 오늘이 그리워질 때 / 지금의 우리를 기억해 줄래”로 감정을 쌓고, <span class="m sa">서아</span>의 고음을 지나 한 키 올라간 마지막 후렴에서 <b>일곱 명의 유니즌</b>과 <span class="m sa">서아</span>·<span class="m cw">채원</span>의 애드리브로 터진다. 지금 이 순간이 언젠가 그리운 과거가 된다는 노스탤지어가 곡 전체에 깔려 있어, “아, 이게 아이돌이었지”라는 그룹의 비전을 가장 직접적으로 들려준다.</p>
           <p class="song-desc">리더 <span class="m yw">예원</span>이 SKYLINE 프로듀서진과 함께 <b>작사·작곡에 참여</b>했다. 멤버 일곱 명의 음색과 강점을 가장 가까이서 아는 예원이 곡 구조와 파트 분배, 보컬 디렉팅까지 맡아, 모든 멤버가 비슷한 분량으로 각자의 장점을 보여 주도록 설계했다. 예원은 데뷔 앨범 전반의 프로듀싱에 참여하며 <b>YOUTH:ON의 음악 색깔을 지키는 중심</b> 역할을 한다.</p>
         </div>
         <details class="fold song-lyrics">
@@ -711,7 +761,7 @@
       </div>
     </div>
 
-    <h3 class="sec" id="s6-2"><span class="n">6.2.</span>음악 스타일<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s5-2"><span class="n">5.2.</span>음악 스타일<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <p>YOUTH:ON의 음악은 최근 K-pop에서 주류가 된 이지리스닝과 달리, 2·3세대 걸그룹 곡처럼 <b>기승전결이 뚜렷한 구조</b>를 지향한다. 벌스와 프리코러스에서는 맑고 부드러운 청순한 보컬로 기대감을 쌓고, 브릿지부터 감정을 끌어올려 마지막 후렴에서 터뜨린다.</p>
       <ul>
@@ -722,7 +772,7 @@
       </ul>
     </div>
 
-    <h3 class="sec" id="s6-3"><span class="n">6.3.</span>곡 구조와 파트 분배<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s5-3"><span class="n">5.3.</span>곡 구조와 파트 분배<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <div class="wt-wrap"><table class="wt">
         <tr class="head"><th style="width:24%">구간</th><th>담당</th><th>의도</th></tr>
@@ -738,15 +788,15 @@
         <tr><td class="c"><b>Final Chorus</b></td><td><b>전원 유니즌</b> + <span class="m sa">서아</span>·<span class="m cw">채원</span> 고음 애드리브</td><td>전조, 벅찬 마무리</td></tr>
         <tr><td class="c">Outro</td><td><span class="m yn">유나</span> → 전원</td><td>센터가 “Our youth is on!”, 다 함께 마무리</td></tr>
       </table></div>
-      <p>모든 멤버가 평균 이상의 보컬 실력을 갖추고 있기 때문에, 후렴과 벌스를 고르게 나눠 맡는다.<sup class="fn"><a href="#fn5" id="r5" title="포지션은 2·3세대 그룹처럼 분명하게 나누되, 모든 멤버가 탄탄한 보컬과 퍼포먼스 실력을 갖추는 것을 전제로 한다.">[5]</a></sup></p>
+      <p>모든 멤버가 평균 이상의 보컬 실력을 갖추고 있기 때문에, 후렴과 벌스를 고르게 나눠 맡는다.<sup class="fn"><a href="#fn8" id="r8" title="포지션은 2·3세대 그룹처럼 분명하게 나누되, 모든 멤버가 탄탄한 보컬과 퍼포먼스 실력을 갖추는 것을 전제로 한다.">[8]</a></sup></p>
     </div>
   </div>
 
-  <!-- ===== 7. 비주얼과 스타일링 ===== -->
-  <h2 class="sec" id="s7"><span class="n">7.</span>비주얼과 스타일링<span class="edit">[편집]</span></h2>
+  <!-- ===== 6. 비주얼과 스타일링 ===== -->
+  <h2 class="sec" id="s6"><span class="n">6.</span>비주얼과 스타일링<span class="edit">[편집]</span></h2>
   <div class="sec-body">
 
-    <h3 class="sec" id="s7-1"><span class="n">7.1.</span>데뷔 콘셉트<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s6-1"><span class="n">6.1.</span>데뷔 콘셉트<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <p>데뷔 콘셉트는 <b>“벚꽃 핀 봄날 학교, 맑은 하늘 아래 비눗방울, 하얀 셔츠의 청춘”</b>이다. 학교와 교복을 활용한 청순 콘셉트는 2·3세대 걸그룹을 대표하던 콘셉트로, YOUTH:ON은 이를 필름 사진 같은 색감과 지금의 스타일링으로 다시 풀어낸다.</p>
       <div class="grid grid-2">
@@ -761,7 +811,7 @@
       </table></div>
     </div>
 
-    <h3 class="sec" id="s7-2"><span class="n">7.2.</span>의상<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s6-2"><span class="n">6.2.</span>의상<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <p>하얀 셔츠와 남색 플리츠 스커트를 기본으로 한 교복. <b>틀은 통일하고 디테일은 멤버별로</b> 다르게 해, 2·3세대의 똑같은 단체 의상을 지금의 감각으로 바꿨다. 카디건, 후드 집업, 체육복 같은 겉옷은 모두 공식 색인 하늘색 계열로 맞춰 단체로 섰을 때도 하나의 그룹으로 보이게 했다.</p>
       <div class="grid grid-7">
@@ -775,7 +825,7 @@
       </div>
     </div>
 
-    <h3 class="sec" id="s7-3"><span class="n">7.3.</span>무드보드<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s6-3"><span class="n">6.3.</span>무드보드<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <figure class="mood-main"><div class="ph ratio-4-5" data-file="images/moodboard.png"><img src="images/moodboard.png" alt="YOUTH:ON 데뷔 콘셉트 무드보드" onerror="this.parentElement.classList.add('missing')"></div><figcaption>데뷔 콘셉트 무드보드: 벚꽃, 교실, 운동장, 비눗방울, 티켓, 공식 컬러 팔레트</figcaption></figure>
       <div class="grid grid-5">
@@ -785,23 +835,22 @@
         <figure class="ph ratio-3-4" data-file="images/무드4.jpg"><img src="images/무드4.jpg" alt="참고 이미지 4" onerror="this.parentElement.classList.add('missing')"></figure>
         <figure class="ph ratio-3-4" data-file="images/무드5.jpg"><img src="images/무드5.jpg" alt="참고 이미지 5" onerror="this.parentElement.classList.add('missing')"></figure>
       </div>
-      <p class="footnote">실제 인물 참고 이미지 (멤버 사진 아님).<sup class="fn"><a href="#fn6" id="r6" title="출처: Pinterest (무드보드 참고 이미지 1~5)">[6]</a></sup></p>
+      <p class="footnote">실제 인물 참고 이미지 (멤버 사진 아님).<sup class="fn"><a href="#fn9" id="r9" title="출처: Pinterest (무드보드 참고 이미지 1~5)">[9]</a></sup></p>
+    </div>
+
+    <h3 class="sec" id="s6-4"><span class="n">6.4.</span>무대<span class="edit">[편집]</span></h3>
+    <div class="sec-body">
+      <p>데뷔 무대는 <b>봄날 학교 운동장</b>을 옮겨 온 세트에서 펼쳐진다. 양옆의 벚꽃나무에서 꽃잎이 흩날리고, 뒤편 LED에는 맑은 하늘이 펼쳐진다. 후렴에서 “Ready, Set, Go!”와 함께 <b>비눗방울이 터지며</b> 무대 전체가 하늘색과 흰색으로 채워진다.</p>
+      <figure class="ph ratio-16-9" data-file="images/stage.jpg"><img src="images/stage.jpg" alt="무대 콘셉트" onerror="this.parentElement.classList.add('missing')"></figure>
+      <figcaption>데뷔 무대 콘셉트 이미지</figcaption>
     </div>
   </div>
 
-  <!-- ===== 8. 무대 ===== -->
-  <h2 class="sec" id="s8"><span class="n">8.</span>무대<span class="edit">[편집]</span></h2>
-  <div class="sec-body">
-    <p>데뷔 무대는 <b>봄날 학교 운동장</b>을 옮겨 온 세트에서 펼쳐진다. 양옆의 벚꽃나무에서 꽃잎이 흩날리고, 뒤편 LED에는 맑은 하늘이 펼쳐진다. 후렴에서 “Ready, Set, Go!”와 함께 <b>비눗방울이 터지며</b> 무대 전체가 하늘색과 흰색으로 채워진다.</p>
-    <figure class="ph ratio-16-9" data-file="images/stage.jpg"><img src="images/stage.jpg" alt="무대 콘셉트" onerror="this.parentElement.classList.add('missing')"></figure>
-    <figcaption>데뷔 무대 콘셉트 이미지</figcaption>
-  </div>
-
-  <!-- ===== 9. 활동 ===== -->
-  <h2 class="sec" id="s9"><span class="n">9.</span>활동<span class="edit">[편집]</span></h2>
+  <!-- ===== 7. 활동 ===== -->
+  <h2 class="sec" id="s7"><span class="n">7.</span>활동<span class="edit">[편집]</span></h2>
   <div class="sec-body">
 
-    <h3 class="sec" id="s9-1"><span class="n">9.1.</span>데뷔 프로모션<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s7-1"><span class="n">7.1.</span>데뷔 프로모션<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <p>그룹 전체의 분위기를 담은 <b>무드 필름</b>을 먼저 공개한 뒤, 센터 유나를 시작으로 멤버를 한 명씩 <b>비주얼 필름</b>으로 공개한다.</p>
       <figure class="film"><div class="ph ratio-16-9" data-file="images/yuna-visualflim.png"><img src="images/yuna-visualflim.png" alt="비주얼 필름 #01 유나 썸네일" onerror="this.parentElement.classList.add('missing')"></div><figcaption>비주얼 필름 #01 유나 썸네일 (02.24 공개)</figcaption></figure>
@@ -824,7 +873,7 @@
       </div>
     </div>
 
-    <h3 class="sec" id="s9-2"><span class="n">9.2.</span>자체 콘텐츠<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s7-2"><span class="n">7.2.</span>자체 콘텐츠<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <div class="grid grid-2 thumbs">
         <figure><div class="ph ratio-16-9" data-file="images/channelon.png"><img src="images/channelon.png" alt="CHANNEL:ON 썸네일" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>CHANNEL:ON</b> 썸네일: 벚꽃과 하늘색, 그룹 컬러 그대로</figcaption></figure>
@@ -836,7 +885,12 @@
       </table></div>
     </div>
 
-    <h3 class="sec" id="s9-3"><span class="n">9.3.</span>해외 활동<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s7-3"><span class="n">7.3.</span>숏폼 챌린지<span class="edit">[편집]</span></h3>
+    <div class="sec-body">
+      <p>데뷔곡 'Ready, Set, Go!'는 입학 시즌과 체육대회 시즌에 어울리는 곡이다. 졸업 시즌마다 졸업 챌린지가 유행하듯, 3월 입학 시즌과 4~5월 체육대회 시즌에 맞춰 후렴의 출발 신호 'Ready, Set, Go!' 구간 포인트 안무를 활용한 <b>#ReadySetGo챌린지</b>를 진행한다. 학생들이 교복이나 체육복 차림으로 친구들과 함께 참여할 수 있도록 해, 데뷔 콘셉트인 봄날의 학교를 숏폼 플랫폼(틱톡, 릴스, 쇼츠)으로 확장한다.</p>
+    </div>
+
+    <h3 class="sec" id="s7-4"><span class="n">7.4.</span>해외 활동<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <ul>
         <li><b>일본:</b> 데뷔 약 1년 뒤 일본 정식 데뷔를 목표로 한다. 일본인 멤버 히나와 하루가 현지 활동의 중심이 된다.</li>
@@ -845,16 +899,16 @@
     </div>
   </div>
 
-  <!-- ===== 10. 팬덤 ===== -->
-  <h2 class="sec" id="s10"><span class="n">10.</span>팬덤<span class="edit">[편집]</span></h2>
+  <!-- ===== 8. 팬덤 ===== -->
+  <h2 class="sec" id="s8"><span class="n">8.</span>팬덤<span class="edit">[편집]</span></h2>
   <div class="sec-body">
 
-    <h3 class="sec" id="s10-1"><span class="n">10.1.</span>YOUNIZ<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s8-1"><span class="n">8.1.</span>YOUNIZ<span class="edit">[편집]</span></h3>
     <div class="sec-body">
-      <p>공식 팬덤명은 <b>YOUNIZ</b>(유니즈)다. 여러 목소리가 같은 음을 함께 내는 음악 용어 <b>UNISON</b>(유니즌)에서 영감을 받은 이름으로, 서로 다른 목소리와 꿈을 가진 유스온과 팬들이 하나의 아름다운 선율을 만들어 간다는 의미를 담고 있다.<sup class="fn"><a href="#fn7" id="r7" title="데뷔곡 Ready, Set, Go!의 마지막 후렴도 멤버 전원이 유니즌으로 부른다.">[7]</a></sup></p>
+      <p>공식 팬덤명은 <b>YOUNIZ</b>(유니즈)다. 여러 목소리가 같은 음을 함께 내는 음악 용어 <b>UNISON</b>(유니즌)에서 영감을 받은 이름으로, 서로 다른 목소리와 꿈을 가진 유스온과 팬들이 하나의 아름다운 선율을 만들어 간다는 의미를 담고 있다.<sup class="fn"><a href="#fn10" id="r10" title="데뷔곡 Ready, Set, Go!의 마지막 후렴도 멤버 전원이 유니즌으로 부른다.">[10]</a></sup></p>
     </div>
 
-    <h3 class="sec" id="s10-2"><span class="n">10.2.</span>팬 소통<span class="edit">[편집]</span></h3>
+    <h3 class="sec" id="s8-2"><span class="n">8.2.</span>팬 소통<span class="edit">[편집]</span></h3>
     <div class="sec-body">
       <p>2·3세대의 단조로웠던 팬 소통과 달리, YOUTH:ON은 <b>위버스</b>를 중심으로 자주, 가깝게 소통하는 것을 그룹의 강점으로 내세운다.</p>
       <ul>
@@ -865,25 +919,8 @@
     </div>
   </div>
 
-  <!-- ===== 11. 멤버 간 케미 ===== -->
-  <h2 class="sec" id="s11"><span class="n">11.</span>멤버 간 케미<span class="edit">[편집]</span></h2>
-  <div class="sec-body">
-    <p>멤버 사이의 관계와 조합은 자체 예능 CHANNEL:ON과 위버스 라이브를 통해 주로 드러나며, 팬들이 그룹에 오래 머무르게 만드는 중요한 콘텐츠다. 무대 위의 조합(파트·포지션)과 무대 밖의 조합(나이·국적)이 겹치도록 짜여 있다.</p>
-    <p>아래 표는 두 멤버 조합마다 팬들이 부르는 애칭이다. 가로줄과 세로줄이 만나는 칸을 보면 된다.</p>
-    <div class="wt-wrap"><table class="wt chem">
-      <tr class="head"><th>YOUTH:ON</th><th>예원</th><th>서아</th><th>히나</th><th>채원</th><th>유나</th><th>하루</th><th>라온</th></tr>
-      <tr><th>예원</th><td class="self"><img src="images/members/yewon.jpg" alt="예원"></td><td>힐링즈<sup class="fn"><a href="#fn8" id="r8" title="위버스 라이브에서 서아가 “예원이는 제 힐링이죠”라고 말한 것에서 유래했다.">[8]</a></sup></td><td>영원히즈</td><td>투원즈</td><td>유치원즈</td><td>1일즈</td><td>맏막즈</td></tr>
-      <tr><th>서아</th><td>힐링즈</td><td class="self"><img src="images/members/seoa.jpg" alt="서아"></td><td>서히즈</td><td>메보즈</td><td>우유즈</td><td>루아즈</td><td>아라즈</td></tr>
-      <tr><th>히나</th><td>영원히즈</td><td>서히즈</td><td class="self"><img src="images/members/hina.jpg" alt="히나"></td><td>채나즈</td><td>나나즈</td><td>히루즈</td><td>히나온즈</td></tr>
-      <tr><th>채원</th><td>투원즈</td><td>메보즈</td><td>채나즈</td><td class="self"><img src="images/members/chaewon.jpg" alt="채원"></td><td>핫초코즈<sup class="fn"><a href="#fn9" id="r9" title="위버스 라이브에서 유나가 “채원이 되게 아이스 아메리카노 마실 것 같은 이미지인데 매일 핫초코 마셔요. 그래서 제가 뺏어 먹어요”라고 한 것에서 유래했다.">[9]</a></sup></td><td>원하즈</td><td>워니오니</td></tr>
-      <tr><th>유나</th><td>유치원즈</td><td>우유즈</td><td>나나즈</td><td>핫초코즈</td><td class="self"><img src="images/members/yuna.jpg" alt="유나"></td><td>유루즈</td><td>유온즈</td></tr>
-      <tr><th>하루</th><td>1일즈</td><td>루아즈</td><td>히루즈</td><td>원하즈</td><td>유루즈</td><td class="self"><img src="images/members/haru.jpg" alt="하루"></td><td>막내즈</td></tr>
-      <tr><th>라온</th><td>맏막즈</td><td>아라즈</td><td>히나온즈</td><td>워니오니</td><td>유온즈</td><td>막내즈</td><td class="self"><img src="images/members/raon.jpg" alt="라온"></td></tr>
-    </table></div>
-  </div>
-
-  <!-- ===== 12. 여담 ===== -->
-  <h2 class="sec" id="s12"><span class="n">12.</span>여담<span class="edit">[편집]</span></h2>
+  <!-- ===== 9. 여담 ===== -->
+  <h2 class="sec" id="s9"><span class="n">9.</span>여담<span class="edit">[편집]</span></h2>
   <div class="sec-body">
     <p><b>그룹</b></p>
     <ul>
@@ -896,15 +933,20 @@
       <li>자체 예능 CHANNEL:ON과 비하인드 시리즈 YOUTH:OFF는 그룹명의 ON을 활용한 이름이다.</li>
     </ul>
     <p><b>멤버별</b></p>
-    <ul>
-      <li><b>예원:</b> 5살 때부터 피아노를 배워 음악 영재라는 말을 듣고 자랐다. 서아와 같은 날 입사했는데, 서아가 연습생을 그만두려 하자 "너 없으면 안 된다"며 붙잡았다고 한다. 운전면허가 있다.</li>
-      <li><b>서아:</b> 별명이 '서냥이'인데, 실제로도 고양이를 키운다. 중학교 2학년 때 영어 학원에 가다가 길거리 캐스팅을 당했다. 예원과는 고등학교 3년 내내 같은 반이었다. 작사에 참여하는 멤버다.</li>
-      <li><b>히나:</b> 4살 때부터 발레를 배웠다. 어릴 적 꿈이 공주님이라 별명이 '히메(姫, 일본어로 공주)'다. 생일인 3월 3일은 일본의 히나마쓰리와 같은 날이다.</li>
-      <li><b>채원:</b> 중국어를 할 줄 알며, 특기는 요리와 베이킹이다. 라온의 보컬 선생님이기도 해서, 잘 들어 보면 둘의 보컬 스타일이 비슷하다. 하루를 너무 귀여워해서 휴대폰 배경화면이 하루 사진이다.<sup class="fn"><a href="#fn10" id="r10" title="그래서 라온이 질투한다고 한다.">[10]</a></sup></li>
-      <li><b>유나:</b> 한국·미국 복수국적자로 한국어와 영어 모두 능통하다. MBTI는 INFJ지만 팀 내에서 가장 E 같은 멤버로 불린다. 멤버 중 손꼽히게 잘 먹어서 라면을 최대 3개까지 먹을 수 있다.</li>
-      <li><b>하루:</b> 이름은 일본어로 봄(春)을 뜻하며, 그룹도 벚꽃 시즌에 데뷔했다. 입사 첫날 회사에서 길을 잃어 지나가던 사람을 붙잡고 일본어로 엘리베이터 위치를 물었는데, 그 사람이 마침 히나여서 무사히 길을 찾았다고 한다. 위버스에 #하루의하루 태그로 매일 셀카를 올리고 있다.</li>
-      <li><b>라온:</b> "안녕하세요! 유스온의 막내 온! 라온입니다!"라는 자기소개 멘트를 밀고 있다. 말이 굉장히 빠르다. 사진을 굉장히 잘 찍어서 멤버들의 사진을 자주 찍어 준다.</li>
-    </ul>
+    <details class="fold">
+      <summary>[ 펼치기 · 접기 ]</summary>
+      <div style="padding:4px 14px 2px">
+        <ul>
+          <li><b>예원:</b> 5살 때부터 피아노를 배워 음악 영재라는 말을 듣고 자랐다. 서아와 같은 날 입사했는데, 서아가 연습생을 그만두려 하자 "너 없으면 안 된다"며 붙잡았다고 한다. 운전면허가 있다.</li>
+          <li><b>서아:</b> 별명이 '서냥이'인데, 실제로도 고양이를 키운다. 중학교 2학년 때 영어 학원에 가다가 길거리 캐스팅을 당했다. 예원과는 고등학교 3년 내내 같은 반이었다. 작사에 참여하는 멤버다.</li>
+          <li><b>히나:</b> 4살 때부터 발레를 배웠다. 어릴 적 꿈이 공주님이라 별명이 '히메(姫, 일본어로 공주)'다. 생일인 3월 3일은 일본의 히나마쓰리와 같은 날이다.</li>
+          <li><b>채원:</b> 중국어를 할 줄 알며, 특기는 요리와 베이킹이다. 라온의 보컬 선생님이기도 해서, 잘 들어 보면 둘의 보컬 스타일이 비슷하다. 하루를 너무 귀여워해서 휴대폰 배경화면이 하루 사진이다.<sup class="fn"><a href="#fn11" id="r11" title="그래서 라온이 질투한다고 한다.">[11]</a></sup></li>
+          <li><b>유나:</b> 한국·미국 복수국적자로 한국어와 영어 모두 능통하다. MBTI는 INFJ지만 팀 내에서 가장 E 같은 멤버로 불린다. 멤버 중 손꼽히게 잘 먹어서 라면을 최대 3개까지 먹을 수 있다.</li>
+          <li><b>하루:</b> 이름은 일본어로 봄(春)을 뜻하며, 그룹도 벚꽃 시즌에 데뷔했다. 입사 첫날 회사에서 길을 잃어 지나가던 사람을 붙잡고 일본어로 엘리베이터 위치를 물었는데, 그 사람이 마침 히나여서 무사히 길을 찾았다고 한다. 위버스에 #하루의하루 태그로 매일 셀카를 올리고 있다.</li>
+          <li><b>라온:</b> "안녕하세요! 유스온의 막내 온! 라온입니다!"라는 자기소개 멘트를 밀고 있다. 말이 굉장히 빠르다. 사진을 굉장히 잘 찍어서 멤버들의 사진을 자주 찍어 준다.</li>
+        </ul>
+      </div>
+    </details>
     <div class="wt-wrap"><table class="wt">
       <tr class="head"><th>멤버</th><th>예원</th><th>서아</th><th>히나</th><th>채원</th><th>유나</th><th>하루</th><th>라온</th></tr>
       <tr><th>MBTI</th><td class="c">ESTJ</td><td class="c">ISFP</td><td class="c">ENFJ</td><td class="c">ISTJ</td><td class="c">INFJ</td><td class="c">ESFP</td><td class="c">ENFP</td></tr>
@@ -923,13 +965,14 @@
     <p id="fn1"><a class="back" href="#r1">[1]</a>나이는 데뷔 연도인 2027년 기준 한국 나이로 표기한다.</p>
     <p id="fn2"><a class="back" href="#r2">[2]</a>생일인 3월 3일은 일본에서 여자아이의 성장을 축하하는 명절인 히나마쓰리(ひな祭り)와 같은 날이다.</p>
     <p id="fn3"><a class="back" href="#r3">[3]</a>하루(はる)는 일본어로 봄(春)을 뜻한다. 그룹은 벚꽃 시즌에 맞춰 데뷔했다.</p>
-    <p id="fn4"><a class="back" href="#r4">[4]</a>가운데의 쌍점(:)은 전원 스위치의 ON 표시처럼 보이도록 넣은 것으로, 로고에서도 그대로 쓰인다.</p>
-    <p id="fn5"><a class="back" href="#r5">[5]</a>포지션은 2·3세대 그룹처럼 분명하게 나누되, 모든 멤버가 탄탄한 보컬과 퍼포먼스 실력을 갖추는 것을 전제로 한다.</p>
-    <p id="fn6"><a class="back" href="#r6">[6]</a>출처: Pinterest (무드보드 참고 이미지 1~5)</p>
-    <p id="fn7"><a class="back" href="#r7">[7]</a>데뷔곡 Ready, Set, Go!의 마지막 후렴도 멤버 전원이 유니즌으로 부른다.</p>
-    <p id="fn8"><a class="back" href="#r8">[8]</a>위버스 라이브에서 서아가 “예원이는 제 힐링이죠”라고 말한 것에서 유래했다.</p>
-    <p id="fn9"><a class="back" href="#r9">[9]</a>위버스 라이브에서 유나가 “채원이 되게 아이스 아메리카노 마실 것 같은 이미지인데 매일 핫초코 마셔요. 그래서 제가 뺏어 먹어요”라고 한 것에서 유래했다.</p>
-    <p id="fn10"><a class="back" href="#r10">[10]</a>그래서 라온이 질투한다고 한다.</p>
+    <p id="fn4"><a class="back" href="#r4">[4]</a>위버스 라이브에서 서아가 “예원이는 제 힐링이죠”라고 말한 것에서 유래했다.</p>
+    <p id="fn5"><a class="back" href="#r5">[5]</a>위버스 라이브에서 유나가 “채원이 되게 아이스 아메리카노 마실 것 같은 이미지인데 매일 핫초코 마셔요. 그래서 제가 뺏어 먹어요”라고 한 것에서 유래했다.</p>
+    <p id="fn6"><a class="back" href="#r6">[6]</a>가운데의 쌍점(:)은 전원 스위치의 ON 표시처럼 보이도록 넣은 것으로, 로고에서도 그대로 쓰인다.</p>
+    <p id="fn7"><a class="back" href="#r7">[7]</a>'Almond Chocolate'은 일본 영화 『顔だけじゃ好きになりません』의 주제가로, 2025년 8월 일본레코드협회 스트리밍 골드 인증을 받았고 2026년 3월 일본 내 누적 스트리밍 1억 회를 넘었다. 출처: 스포츠경향(2026.03.11), 아시아경제(2025.08.28)</p>
+    <p id="fn8"><a class="back" href="#r8">[8]</a>포지션은 2·3세대 그룹처럼 분명하게 나누되, 모든 멤버가 탄탄한 보컬과 퍼포먼스 실력을 갖추는 것을 전제로 한다.</p>
+    <p id="fn9"><a class="back" href="#r9">[9]</a>출처: Pinterest (무드보드 참고 이미지 1~5)</p>
+    <p id="fn10"><a class="back" href="#r10">[10]</a>데뷔곡 Ready, Set, Go!의 마지막 후렴도 멤버 전원이 유니즌으로 부른다.</p>
+    <p id="fn11"><a class="back" href="#r11">[11]</a>그래서 라온이 질투한다고 한다.</p>
   </div>
 
   <div class="clear"></div>
