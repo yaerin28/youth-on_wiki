@@ -146,6 +146,7 @@
   .ratio-4-5 { aspect-ratio: 4 / 5; }
   .ratio-2-3 { aspect-ratio: 2 / 3; }
   .ratio-16-9 { aspect-ratio: 16 / 9; }
+  .ratio-3-2 { aspect-ratio: 3 / 2; }
   figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
   figure { margin: 0; }
 
@@ -209,6 +210,7 @@
   .logo-fig .ph img { height: auto; object-fit: contain; }
   .logo-fig .ph.missing { min-height: 160px; background: var(--brand-soft); border: 1px dashed #9DB9D6; border-radius: 6px; }
   .film { max-width: 640px; margin: 10px auto 16px; }
+  .film.album-mock { max-width: 440px; }
   .grid-2.thumbs { max-width: none; }
 
   .album { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
@@ -830,7 +832,11 @@
         <tr><td class="c"><b>Diary Ver.</b></td><td class="c">Special</td><td>An interactive diary album with the members' handwriting, short diary entries, and messages, plus blank pages where fans can write their own</td></tr>
         <tr><td class="c"><b>Digicam Ver.</b></td><td class="c">Limited special</td><td>An album that reinterprets the feel of 2000s–2010s digital cameras. It includes a light, practical lo-fi mini digital camera so fans can capture the moments of youth in their own daily lives. Limited quantity, priced higher than the standard versions</td></tr>
       </table></div>
-      <figure class="film"><div class="ph ratio-1" data-file="images/album.png"><img src="images/album.png" alt="TICKET TO DREAMING album package mockup" onerror="this.parentElement.classList.add('missing')"></div><figcaption>Limited Edition Digicam Ver. album package mockup: album box, photobook, CD, seven member photocards, ticket, stickers, concept postcard, digital camera and pouch</figcaption></figure>
+      <div class="grid grid-2 thumbs">
+        <figure><div class="ph ratio-3-2" data-file="images/album2.png"><img src="images/album2.png" alt="Ticket Ver. album package mockup" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Ticket Ver.</b> package mockup: album box, ticket-shaped photobook, CD, photocards, ticket, postcard, ID photos, stickers</figcaption></figure>
+        <figure><div class="ph ratio-3-2" data-file="images/album_diary.png"><img src="images/album_diary.png" alt="Diary Ver. album package mockup" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Diary Ver.</b> package mockup: album box, binder diary, photobook, lyrics booklet, CD, seven photocards, memo pad and stickers, postcard, keyring</figcaption></figure>
+      </div>
+      <figure class="film album-mock"><div class="ph ratio-1" data-file="images/album.png"><img src="images/album.png" alt="TICKET TO DREAMING album package mockup" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Digicam Ver.</b> (Limited Edition) package mockup: album box, photobook, CD, seven member photocards, ticket, stickers, concept postcard, digital camera and pouch</figcaption></figure>
     </div>
   </div>
 

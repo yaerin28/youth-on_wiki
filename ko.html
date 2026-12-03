@@ -146,6 +146,7 @@
   .ratio-4-5 { aspect-ratio: 4 / 5; }
   .ratio-2-3 { aspect-ratio: 2 / 3; }
   .ratio-16-9 { aspect-ratio: 16 / 9; }
+  .ratio-3-2 { aspect-ratio: 3 / 2; }
   figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
   figure { margin: 0; }
 
@@ -209,6 +210,7 @@
   .logo-fig .ph img { height: auto; object-fit: contain; }
   .logo-fig .ph.missing { min-height: 160px; background: var(--brand-soft); border: 1px dashed #9DB9D6; border-radius: 6px; }
   .film { max-width: 640px; margin: 10px auto 16px; }
+  .film.album-mock { max-width: 440px; }
   .grid-2.thumbs { max-width: none; }
 
   .album { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
@@ -781,7 +783,11 @@
         <tr><td class="c"><b>Diary Ver.</b></td><td class="c">스페셜</td><td>멤버들의 손글씨, 짧은 일기와 메시지에 팬이 직접 기록할 수 있는 빈 페이지를 더한 참여형 다이어리 앨범</td></tr>
         <tr><td class="c"><b>Digicam Ver.</b></td><td class="c">한정 스페셜</td><td>2000~2010년대 디지털카메라 감성을 다시 해석한 앨범. 가볍고 실용적인 로우파이 미니 디지털카메라를 포함해, 팬이 일상 속 청춘의 순간을 직접 기록하게 한다. 한정 수량, 일반 버전보다 높은 가격대</td></tr>
       </table></div>
-      <figure class="film"><div class="ph ratio-1" data-file="images/album.png"><img src="images/album.png" alt="TICKET TO DREAMING 앨범 구성 목업" onerror="this.parentElement.classList.add('missing')"></div><figcaption>Limited Edition Digicam Ver. 앨범 구성 목업: 앨범 박스, 포토북, CD, 멤버 포토카드 7종, 티켓, 스티커, 콘셉트 엽서, 디지털카메라와 파우치</figcaption></figure>
+      <div class="grid grid-2 thumbs">
+        <figure><div class="ph ratio-3-2" data-file="images/album2.png"><img src="images/album2.png" alt="Ticket Ver. 앨범 구성 목업" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Ticket Ver.</b> 구성 목업: 앨범 박스, 티켓 모양 포토북, CD, 포토카드, 티켓, 엽서, 증명사진, 스티커</figcaption></figure>
+        <figure><div class="ph ratio-3-2" data-file="images/album_diary.png"><img src="images/album_diary.png" alt="Diary Ver. 앨범 구성 목업" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Diary Ver.</b> 구성 목업: 앨범 박스, 바인더 다이어리, 포토북, 가사집, CD, 포토카드 7종, 메모지·스티커, 엽서, 키링</figcaption></figure>
+      </div>
+      <figure class="film album-mock"><div class="ph ratio-1" data-file="images/album.png"><img src="images/album.png" alt="TICKET TO DREAMING 앨범 구성 목업" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Digicam Ver.</b> (Limited Edition) 구성 목업: 앨범 박스, 포토북, CD, 멤버 포토카드 7종, 티켓, 스티커, 콘셉트 엽서, 디지털카메라와 파우치</figcaption></figure>
     </div>
   </div>
 
