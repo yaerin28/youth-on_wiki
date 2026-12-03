@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUTH:ON - TreeWiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== 색상 토큰: YOUTH:ON 공식 컬러 ===== */
+  :root {
+    --brand: #B7D1EA;        /* 낸터킷 브리즈 (공식 메인 컬러) */
+    --brand-soft: #D1E5F5;   /* 보조 컬러 */
+    --brand-white: #FFFFFF;  /* 보조 컬러 */
+    --brand-deep: #4F7DAA;   /* 글자/링크용 진한 하늘색 */
+    --brand-navy: #2D4A6B;   /* 헤더용 남색 */
+    --blossom: #F4C6D2;      /* 벚꽃 포인트 */
+    /* 멤버 컬러 (가사 파트 표시용) */
+    --m-yewon: #4F86C6;      /* 예원: 하늘 */
+    --m-seoa: #E0709A;       /* 서아: 벚꽃 */
+    --m-hina: #9479CF;       /* 히나: 라벤더 */
+    --m-chaewon: #2E9E8F;    /* 채원: 민트 */
+    --m-yuna: #D19A1C;       /* 유나: 햇살 */
+    --m-haru: #5FA147;       /* 하루: 새싹 */
+    --m-raon: #E2725B;       /* 라온: 코랄 */
+    --wiki-green: #00A495;   /* 위키 상단 바 */
+    --link: #0275D8;         /* 위키 링크 */
+    --bg: #F5F5F5;
+    --surface: #FFFFFF;
+    --text: #1F2A37;
+    --muted: #6B7785;
+    --line: #DCE5EF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ===== 상단 바 ===== */
+  .topbar {
+    background: var(--wiki-green);
+    color: #fff;
+    padding: 0 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.15);
+  }
+  .topbar-inner {
+    max-width: 1100px; margin: 0 auto; height: 56px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .wiki-logo { font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: #fff; }
+  .topnav { display: flex; gap: 18px; font-size: 14px; }
+  .topnav span { color: rgba(255,255,255,.92); }
+  .search {
+    margin-left: auto; background: #fff; border-radius: 4px;
+    padding: 6px 12px; font-size: 13px; color: #999; min-width: 220px;
+  }
+
+  /* ===== 문서 영역 ===== */
+  .page { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+  .doc {
+    background: var(--surface); border: 1px solid #DDDDDD; border-radius: 4px;
+    padding: 28px 32px 40px;
+  }
+  .title-row { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .doc-title { font-size: 30px; font-weight: 700; margin: 0 0 4px; }
+  .doc-actions { margin-left: auto; display: flex; border: 1px solid #CCCCCC; border-radius: 4px; overflow: hidden; }
+  .doc-actions span { padding: 5px 12px; font-size: 13px; color: #373A3C; border-left: 1px solid #CCCCCC; background: #fff; }
+  .doc-actions span:first-child { border-left: 0; }
+  .doc-meta { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .category {
+    border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px;
+    font-size: 13px; margin-bottom: 16px; background: #FAFCFE;
+  }
+  .category b { margin-right: 6px; }
+  .category a::after { content: " | "; color: var(--muted); }
+  .category a:last-child::after { content: ""; }
+
+  .notice {
+    border-left: 4px solid var(--brand); background: var(--brand-soft);
+    padding: 10px 14px; border-radius: 4px; font-size: 13px; margin-bottom: 16px;
+  }
+
+  /* ===== 상단 틀 (내비게이션 상자) ===== */
+  .nav-tpl { border: 2px solid var(--brand); border-radius: 6px; overflow: hidden; margin-bottom: 20px; font-size: 13.5px; }
+  .nav-tpl summary {
+    list-style: none; cursor: pointer; background: var(--brand); color: var(--brand-navy);
+    text-align: center; padding: 8px 10px; font-weight: 700;
+  }
+  .nav-tpl summary::-webkit-details-marker { display: none; }
+  .nav-tpl summary .t { font-size: 17px; }
+  .nav-tpl summary .fold-hint { display: block; font-size: 12px; font-weight: 400; opacity: .8; }
+  .nav-tpl table { width: 100%; border-collapse: collapse; }
+  .nav-tpl th, .nav-tpl td { padding: 7px 10px; border-top: 1px solid var(--line); text-align: center; }
+  .nav-tpl th { width: 110px; background: var(--brand-soft); color: var(--brand-navy); font-weight: 500; }
+
+  /* ===== 정보 상자 ===== */
+  .infobox {
+    float: right; width: 340px; margin: 0 0 20px 24px;
+    border: 2px solid var(--brand); border-radius: 6px; overflow: hidden; font-size: 13.5px;
+  }
+  .infobox-head {
+    background: var(--brand); text-align: center; padding: 10px; font-weight: 700;
+  }
+  .infobox-head .main { font-size: 20px; color: var(--brand-navy); }
+  .infobox-logo { display: block; width: 100%; height: auto; background: #FFFFFF; }
+  .infobox-head.has-logo { padding: 0 0 8px; }
+  .infobox-head.has-logo .main { display: none; }
+  .infobox-head.has-logo .sub { padding-top: 7px; }
+  .infobox-head .sub { font-size: 13px; color: var(--brand-navy); opacity: .8; }
+  .infobox table { width: 100%; border-collapse: collapse; }
+  .infobox th, .infobox td { padding: 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  .infobox th { width: 92px; background: var(--brand-soft); color: var(--brand-navy); text-align: center; font-weight: 500; }
+  .infobox .ph { border-radius: 0; border: 0; }
+  .infobox .sub-head th { width: auto; background: var(--brand); text-align: center; }
+  .swatch {
+    display: inline-block; width: 14px; height: 14px; border-radius: 3px;
+    border: 1px solid #b9c6d4; vertical-align: -2px; margin-right: 4px;
+  }
+
+  /* ===== 이미지 자리 (파일이 없으면 자리표시가 보임) ===== */
+  .ph {
+    position: relative; background: var(--brand-soft); border: 1px dashed #9DB9D6;
+    border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    color: var(--brand-deep); font-size: 12px; text-align: center;
+  }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph::after {
+    content: "🖼 " attr(data-file); position: absolute; padding: 8px; display: none;
+    word-break: break-all; font-size: 11px; line-height: 1.4;
+  }
+  .ph.missing::after { display: block; }
+  .ph.missing img { display: none; }
+  .ph:not(.missing) { border-style: solid; border-color: var(--line); }
+  .ratio-1 { aspect-ratio: 1 / 1; }
+  .ratio-3-4 { aspect-ratio: 3 / 4; }
+  .ratio-4-5 { aspect-ratio: 4 / 5; }
+  .ratio-2-3 { aspect-ratio: 2 / 3; }
+  .ratio-16-9 { aspect-ratio: 16 / 9; }
+  figcaption { font-size: 12px; color: var(--muted); text-align: center; margin-top: 4px; }
+  figure { margin: 0; }
+
+  /* ===== 목차 ===== */
+  .toc {
+    display: inline-block; border: 1px solid var(--line); border-radius: 6px;
+    padding: 12px 20px 12px 16px; background: #FAFCFE; margin-bottom: 24px; min-width: 260px;
+  }
+  .toc-title { font-weight: 700; margin-bottom: 6px; }
+  .toc ol { margin: 0; padding-left: 0; list-style: none; }
+  .toc li { margin: 2px 0; }
+  .toc .num { color: var(--link); margin-right: 6px; }
+  .toc ol ol { padding-left: 18px; }
+  .toc .num a, .sec .n a { color: inherit; text-decoration: none; }
+  .toc .num a:hover, .sec .n a:hover { text-decoration: underline; }
+  html { scroll-behavior: smooth; }
+  .sec, .toc, .footnotes p { scroll-margin-top: 12px; }
+
+  /* ===== 섹션 ===== */
+  h2.sec {
+    font-size: 22px; margin: 34px 0 12px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--line); cursor: pointer; clear: right;
+    display: flex; align-items: baseline;
+  }
+  h3.sec {
+    font-size: 18px; margin: 24px 0 10px; padding-bottom: 4px;
+    border-bottom: 1px solid var(--line); cursor: pointer;
+    display: flex; align-items: baseline;
+  }
+  .sec .n { color: var(--link); margin-right: 6px; }
+  .sec::before { content: "▾"; color: var(--muted); font-size: 14px; margin-right: 6px; }
+  .sec.closed::before { content: "▸"; }
+  .sec .edit { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--muted); }
+  .sec-body.hidden { display: none; }
+  .clear { clear: both; }
+
+  /* ===== 표 ===== */
+  table.wt { border-collapse: collapse; width: 100%; margin: 10px 0 16px; font-size: 14px; }
+  table.wt th, table.wt td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+  table.wt th { background: var(--brand-soft); color: var(--brand-navy); font-weight: 500; text-align: center; }
+  table.wt tr.head th { background: var(--brand); font-weight: 700; }
+  table.wt td.c { text-align: center; }
+  .wt-wrap { overflow-x: auto; }
+  /* 2.1 멤버 간 케미 매트릭스 */
+  table.wt.chem { width: auto; min-width: 100%; table-layout: fixed; }
+  table.wt.chem th, table.wt.chem td { text-align: center; vertical-align: middle; white-space: nowrap; font-weight: 700; padding: 10px 6px; }
+  table.wt.chem tr.head th, table.wt.chem tr > th:first-child { background: var(--brand); color: var(--brand-navy); }
+  table.wt.chem tr.head th:first-child { font-size: 12px; letter-spacing: .5px; }
+  table.wt.chem td.self { background: var(--blossom); padding: 4px; }
+  table.wt.chem td.self img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; border: 2px solid var(--brand-white); }
+  @media (max-width: 600px) { table.wt.chem th, table.wt.chem td { font-size: 12px; padding: 7px 4px; } }
+
+  /* ===== 멤버 ===== */
+  .member-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 10px 0 8px; }
+  .member-card { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; text-align: center; background: #fff; }
+  .member-card .ph { border: 0; border-radius: 0; }
+  .member-card .name { display: block; background: var(--brand); color: var(--brand-navy); font-weight: 700; padding: 4px 0 0; }
+  .member-card .pos { display: block; background: var(--brand); color: var(--brand-navy); font-size: 11.5px; padding: 0 4px 5px; line-height: 1.4; }
+  .member-card a:hover { text-decoration: none; }
+  table.profile th { width: 110px; }
+
+  .grid { display: grid; gap: 12px; }
+  .grid-7 { grid-template-columns: repeat(7, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin: 0 auto 12px; }
+  .grid-5 { grid-template-columns: repeat(5, 1fr); }
+  .mood-main { max-width: 480px; margin: 0 auto 14px; }
+  /* 3.1 로고 */
+  .logo-fig { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 28px 16px; margin: 10px 0 14px; }
+  .logo-fig .ph { max-width: 480px; margin: 0 auto; background: transparent; border: 0; border-radius: 0; }
+  .logo-fig .ph img { height: auto; object-fit: contain; }
+  .logo-fig .ph.missing { min-height: 160px; background: var(--brand-soft); border: 1px dashed #9DB9D6; border-radius: 6px; }
+  .film { max-width: 640px; margin: 10px auto 16px; }
+  .grid-2.thumbs { max-width: none; }
+
+  .album { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+  .album table.wt { margin-top: 0; }
+
+  .palette { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 16px; }
+  .chip { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; width: 150px; font-size: 12px; }
+  .chip div:first-child { height: 54px; }
+  .chip div:last-child { padding: 6px 8px; }
+
+  /* ===== 인사말 ===== */
+  .greeting {
+    text-align: center; border: 2px solid var(--brand); background: var(--brand-soft);
+    border-radius: 8px; padding: 16px 12px; margin: 10px 0 14px;
+  }
+  .greeting .line { font-size: 20px; font-weight: 700; color: var(--brand-navy); }
+  .greeting .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* ===== 오디오 ===== */
+  .player {
+    border: 1px solid var(--brand); background: var(--brand-soft); border-radius: 8px;
+    padding: 14px 16px; margin: 10px 0 16px;
+  }
+  .player audio { width: 100%; margin-top: 8px; }
+  .player .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+  /* ===== 데뷔곡 카드 (5.1) ===== */
+  .song { border: 1px solid var(--brand); border-radius: 8px; overflow: hidden; margin: 10px 0 16px; background: var(--surface); }
+  .song-media { display: flex; gap: 16px; align-items: center; padding: 16px; background: var(--brand-navy); color: var(--brand-white); }
+  .song-media .song-cover { width: 150px; flex: none; margin: 0; border-radius: 6px; overflow: hidden; }
+  .song-play { flex: 1; min-width: 0; }
+  .song-np { font-size: 11px; letter-spacing: 1.5px; color: var(--blossom); font-weight: 700; }
+  .song-np-title { font-size: 22px; font-weight: 700; margin-top: 2px; }
+  .song-np-artist { font-size: 13px; color: var(--brand); }
+  .song-play audio { width: 100%; margin-top: 10px; }
+  .song-play .hint { font-size: 12px; color: var(--brand-soft); margin-top: 6px; }
+  .song-play .hint a { color: var(--blossom); }
+  .song-head { background: var(--brand-soft); padding: 12px 16px; border-top: 3px solid var(--blossom); }
+  .song-title { font-size: 20px; font-weight: 700; color: var(--brand-navy); }
+  .song-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .song-chip { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--brand-white); color: var(--brand-navy); border: 1px solid var(--brand); }
+  .song-chip:first-child { background: var(--brand-navy); color: var(--brand-white); border-color: var(--brand-navy); }
+  .song-desc { margin: 0; font-size: 14px; line-height: 1.75; }
+  .song-desc + .song-desc { margin-top: 10px; }
+  .song-desc b { color: var(--brand-navy); background: linear-gradient(transparent 62%, var(--blossom) 62%); }
+  .song .song-lyrics { margin: 0; border: 0; border-top: 1px solid var(--brand); border-radius: 0; }
+  .lyr-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; padding: 12px 12px 0; font-size: 13px; }
+  .song-lyrics .lyrics.lyr { text-align: center; line-height: 1.9; }
+  .lyr .tag { display: inline-block; margin-top: 4px; font-size: 12px; }
+  .m { font-weight: 700; }
+  .m.yw { color: var(--m-yewon); } .m.sa { color: var(--m-seoa); } .m.hn { color: var(--m-hina); }
+  .m.cw { color: var(--m-chaewon); } .m.yn { color: var(--m-yuna); } .m.hr { color: var(--m-haru); }
+  .m.ro { color: var(--m-raon); } .m.all { color: var(--brand-navy); }
+  .m.hi { font-size: 1.12em; }
+  .m.ad { font-style: italic; font-weight: 500; font-size: .92em; }
+  @media (max-width: 600px) {
+    .song-media { flex-direction: column; align-items: stretch; }
+    .song-media .song-cover { width: 120px; margin: 0 auto; }
+    .song-play { text-align: center; }
+  }
+
+  details.fold { border: 1px solid var(--line); border-radius: 6px; margin: 10px 0 16px; }
+  details.fold summary { padding: 8px 12px; cursor: pointer; background: #FAFCFE; font-weight: 500; text-align: center; }
+  details.fold .lyrics { padding: 12px 18px; white-space: pre-line; font-size: 14px; }
+  .lyrics .tag { color: var(--brand-deep); font-weight: 500; }
+
+  .promo { display: grid; grid-template-columns: 1fr 260px; gap: 20px; align-items: start; }
+  .timeline { border-left: 3px solid var(--brand); margin: 10px 0 16px 6px; padding-left: 16px; }
+  .timeline div { margin-bottom: 6px; }
+  .timeline b { color: var(--brand-deep); display: inline-block; min-width: 92px; }
+
+  blockquote.wq { border-left: 4px solid var(--brand); margin: 10px 0; padding: 6px 14px; background: #FAFCFE; }
+
+  /* ===== 각주 ===== */
+  sup.fn { font-size: 11px; line-height: 0; }
+  sup.fn a { color: var(--link); }
+  .footnotes { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 10px; font-size: 13px; clear: both; }
+  .footnotes p { margin: 3px 0; }
+  .footnotes a.back { margin-right: 4px; }
+
+  .footnote { font-size: 12px; color: var(--muted); }
+  footer { max-width: 1100px; margin: 0 auto 40px; padding: 0 16px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .infobox { float: none; width: 100%; margin: 0 0 20px; }
+    .member-grid, .grid-7 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-5 { grid-template-columns: repeat(3, 1fr); }
+    .album, .promo { grid-template-columns: 1fr; }
+    .album > figure { max-width: 260px; }
+    .doc { padding: 20px 16px 32px; }
+    .search, .topnav { display: none; }
+    .toc { display: block; }
+  }
+  @media (max-width: 520px) {
+    .member-grid, .grid-7 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .nav-tpl th { width: 74px; }
+  }
+  /* ===== 언어 전환 (한국어 / English) ===== */
+  .lang-switch { margin-left: 12px; flex: none; display: flex; border: 1px solid rgba(255,255,255,.75); border-radius: 999px; overflow: hidden; font-size: 13px; }
+  .lang-switch a, .lang-switch span { padding: 3px 11px; color: #fff; text-decoration: none; }
+  .lang-switch a:hover { background: rgba(255,255,255,.18); text-decoration: none; }
+  .lang-switch .on { background: #fff; color: var(--wiki-green); font-weight: 700; }
+  @media (max-width: 860px) { .lang-switch { margin-left: auto; } }
+  /* 영어판 가사 번역 줄 */
+  .lyr .tr { color: var(--muted); font-size: 12.5px; font-weight: 400; }
+  .lyr-note { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 12px 0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="wiki-logo">TreeWiki</div>
+    <nav class="topnav"><span>Recent Changes</span><span>Recent Discussions</span><span>Tools</span></nav>
+    <div class="search">🔍 Search here</div>
+    <div class="lang-switch"><a href="index.html" class="lang-link" hreflang="ko">한국어</a><span class="on">English</span></div>
+  </div>
+</header>
+
+<main class="page">
+<article class="doc">
+
+  <div class="title-row">
+    <h1 class="doc-title">YOUTH:ON</h1>
+    <div class="doc-actions"><span>☆ 0</span><span>Edit</span><span>Discuss</span><span>History</span></div>
+  </div>
+  <div class="doc-meta">Last modified: 2026-12-03</div>
+
+  <div class="category">
+    <b>Categories</b>
+    <a href="#">YOUTH:ON</a>
+    <a href="#">SKYLINE</a>
+    <a href="#">Idols debuting in 2027</a>
+    <a href="#">South Korean girl groups</a>
+    <a href="#">Seven-member groups</a>
+  </div>
+
+  <div class="notice">
+    This page describes a <b>fictional artist</b> created for the Making a K-pop Artist Project in the course <b>Understanding Korean Popular Culture</b>.
+  </div>
+
+  <!-- ===== Navigation box ===== -->
+  <details class="nav-tpl">
+    <summary><span class="t">YOUTH:ON</span><span class="fold-hint">[ Show · Hide ]</span></summary>
+    <table>
+      <tr><th>Members</th><td><a href="#m-yewon">Yewon</a> · <a href="#m-seoa">Seoa</a> · <a href="#m-hina">Hina</a> · <a href="#m-chaewon">Chaewon</a> · <a href="#m-yuna">Yuna</a> · <a href="#m-haru">Haru</a> · <a href="#m-raon">Raon</a></td></tr>
+      <tr><th>Album</th><td><a href="#s5">『TICKET TO DREAMING』</a></td></tr>
+      <tr><th>Debut song</th><td><a href="#s5-1">Ready, Set, Go!</a></td></tr>
+      <tr><th>Content</th><td><a href="#s7-2">CHANNEL:ON</a> · <a href="#s7-2">YOUTH:OFF</a></td></tr>
+      <tr><th>Related</th><td><a href="#s8-1">YOUNIZ</a> · <a href="#s2-1">Member chemistry</a> · SKYLINE</td></tr>
+    </table>
+  </details>
+
+  <!-- ===== Infobox ===== -->
+  <aside class="infobox">
+    <div class="infobox-head">
+      <img class="infobox-logo" src="images/logo_white.png" alt="YOUTH:ON logo" onload="this.parentElement.classList.add('has-logo')" onerror="this.remove()">
+      <div class="main">YOUTH:ON</div>
+      <div class="sub">유스온 | ユースオン</div>
+    </div>
+    <figure class="ph ratio-16-9" data-file="images/group_photo.jpg">
+      <img src="images/group_photo.jpg" alt="YOUTH:ON group photo" onerror="this.parentElement.classList.add('missing')">
+    </figure>
+    <table>
+      <tr><th>Country</th><td>South Korea</td></tr>
+      <tr><th>Debut</th><td>March 22, 2027<br>1st Mini Album 『TICKET TO DREAMING』</td></tr>
+      <tr><th>Debut song</th><td>Ready, Set, Go!</td></tr>
+      <tr><th>Agency</th><td>SKYLINE</td></tr>
+      <tr><th>Members</th><td>Yewon, Seoa, Hina, Chaewon, Yuna, Haru, Raon</td></tr>
+      <tr><th>Leader</th><td>Yewon</td></tr>
+      <tr><th>Fandom</th><td>YOUNIZ</td></tr>
+      <tr><th>Greeting</th><td>Ready, Set, YOUTH:ON!<br>Hello, we are YOUTH:ON!</td></tr>
+      <tr><th>Colors</th><td>
+        <span class="swatch" style="background:#B7D1EA"></span>Nantucket Breeze #B7D1EA<br>
+        <span class="swatch" style="background:#D1E5F5"></span>Dreaming Sky #D1E5F5<br>
+        <span class="swatch" style="background:#FFFFFF"></span>Daylight #FFFFFF<br>
+      </td></tr>
+      <tr><th>Genre</th><td>K-pop, idol pop, synth-pop</td></tr>
+      <tr><th>Keywords</th><td>Youth, brightness, dreams</td></tr>
+      <tr class="sub-head"><th colspan="2">Links</th></tr>
+      <tr><td colspan="2" style="text-align:center"><a href="#">Weverse</a> · <a href="#">YouTube</a> · <a href="#">Instagram</a> · <a href="#">X</a> · <a href="#">TikTok</a></td></tr>
+    </table>
+  </aside>
+
+  <!-- ===== Contents ===== -->
+  <nav class="toc" id="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><span class="num">1.</span><a href="#s1">Overview</a></li>
+      <li><span class="num">2.</span><a href="#s2">Members</a>
+        <ol>
+          <li><span class="num">2.1.</span><a href="#s2-1">Member chemistry</a></li>
+        </ol>
+      </li>
+      <li><span class="num">3.</span><a href="#s3">Identity</a>
+        <ol>
+          <li><span class="num">3.1.</span><a href="#s3-1">Logo</a></li>
+          <li><span class="num">3.2.</span><a href="#s3-2">Group name</a></li>
+          <li><span class="num">3.3.</span><a href="#s3-3">Greeting</a></li>
+          <li><span class="num">3.4.</span><a href="#s3-4">Official colors</a></li>
+        </ol>
+      </li>
+      <li><span class="num">4.</span><a href="#s4">Concept</a>
+        <ol>
+          <li><span class="num">4.1.</span><a href="#s4-1">Target and positioning</a></li>
+        </ol>
+      </li>
+      <li><span class="num">5.</span><a href="#s5">Discography</a>
+        <ol>
+          <li><span class="num">5.1.</span><a href="#s5-1">Ready, Set, Go!</a></li>
+          <li><span class="num">5.2.</span><a href="#s5-2">Musical style</a></li>
+          <li><span class="num">5.3.</span><a href="#s5-3">Song structure and line distribution</a></li>
+        </ol>
+      </li>
+      <li><span class="num">6.</span><a href="#s6">Visuals and styling</a>
+        <ol>
+          <li><span class="num">6.1.</span><a href="#s6-1">Debut concept</a></li>
+          <li><span class="num">6.2.</span><a href="#s6-2">Outfits</a></li>
+          <li><span class="num">6.3.</span><a href="#s6-3">Mood board</a></li>
+          <li><span class="num">6.4.</span><a href="#s6-4">Stage</a></li>
+        </ol>
+      </li>
+      <li><span class="num">7.</span><a href="#s7">Activities</a>
+        <ol>
+          <li><span class="num">7.1.</span><a href="#s7-1">Debut promotion</a></li>
+          <li><span class="num">7.2.</span><a href="#s7-2">Original content</a></li>
+          <li><span class="num">7.3.</span><a href="#s7-3">Short-form challenge</a></li>
+          <li><span class="num">7.4.</span><a href="#s7-4">Overseas activities</a></li>
+        </ol>
+      </li>
+      <li><span class="num">8.</span><a href="#s8">Fandom</a>
+        <ol>
+          <li><span class="num">8.1.</span><a href="#s8-1">YOUNIZ</a></li>
+          <li><span class="num">8.2.</span><a href="#s8-2">Fan communication</a></li>
+        </ol>
+      </li>
+      <li><span class="num">9.</span><a href="#s9">Trivia</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===== 1. Overview ===== -->
+  <h2 class="sec" id="s1"><span class="n">1.</span>Overview<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+    <p><b>YOUTH:ON</b> (유스온) is a seven-member girl group under SKYLINE. The group debuted on March 22, 2027 with its first mini album, 『TICKET TO DREAMING』. The lineup consists of four Korean members, one Korean-American dual citizen, and two Japanese members.</p>
+    <p>Today's K-pop has plenty of new 4th- and 5th-generation idols, but almost no group made for <b>people who miss the feel of 2nd- and 3rd-generation idols</b>. YOUTH:ON was built to fill that gap. It takes the strengths of the 2nd and 3rd generations (strong vocals, songs with a clear build to a climax, defined positions and teamwork) and remakes them with the style and promotion methods of the 4th and 5th generations.</p>
+    <p>The group's vision can be summed up in one sentence.</p>
+    <blockquote class="wq">“The season of youth that everyone keeps in their heart, and its beauty, one more time.”</blockquote>
+  </div>
+
+  <!-- ===== 2. Members ===== -->
+  <h2 class="sec" id="s2"><span class="n">2.</span>Members<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+    <div class="member-grid">
+      <a class="member-card" href="#m-yewon"><figure class="ph ratio-3-4" data-file="images/members/yewon.jpg"><img src="images/members/yewon.jpg" alt="Yewon" onerror="this.parentElement.classList.add('missing')"></figure><span class="name">Yewon</span><span class="pos">Leader · Lead vocal</span></a>
+      <a class="member-card" href="#m-seoa"><figure class="ph ratio-3-4" data-file="images/members/seoa.jpg"><img src="images/members/seoa.jpg" alt="Seoa" onerror="this.parentElement.classList.add('missing')"></figure><span class="name">Seoa</span><span class="pos">Main vocal</span></a>
+      <a class="member-card" href="#m-hina"><figure class="ph ratio-3-4" data-file="images/members/hina.jpg"><img src="images/members/hina.jpg" alt="Hina" onerror="this.parentElement.classList.add('missing')"></figure><span class="name">Hina</span><span class="pos">Visual · Dance</span></a>
+      <a class="member-card" href="#m-chaewon"><figure class="ph ratio-3-4" data-file="images/members/chaewon.jpg"><img src="images/members/chaewon.jpg" alt="Chaewon" onerror="this.parentElement.classList.add('missing')"></figure><span class="name">Chaewon</span><span class="pos">Main vocal</span></a>
+      <a class="member-card" href="#m-yuna"><figure class="ph ratio-3-4" data-file="images/members/yuna.jpg"><img src="images/members/yuna.jpg" alt="Yuna" onerror="this.parentElement.classList.add('missing')"></figure><span class="name">Yuna</span><span class="pos">Visual · Center</span></a>
+      <a class="member-card" href="#m-haru"><figure class="ph ratio-3-4" data-file="images/members/haru.jpg"><img src="images/members/haru.jpg" alt="Haru" onerror="this.parentElement.classList.add('missing')"></figure><span class="name">Haru</span><span class="pos">Main dancer · Maknae</span></a>
+      <a class="member-card" href="#m-raon"><figure class="ph ratio-3-4" data-file="images/members/raon.jpg"><img src="images/members/raon.jpg" alt="Raon" onerror="this.parentElement.classList.add('missing')"></figure><span class="name">Raon</span><span class="pos">Visual · Vocal</span></a>
+    </div>
+    <p class="footnote">※ Ordered by birth date. Click a photo to jump to that member's entry.</p>
+
+    <div class="wt-wrap"><table class="wt">
+      <tr class="head"><th>Name</th><th>Nationality</th><th>Born<sup class="fn"><a href="#fn1" id="r1" title="Ages are given in Korean age as of 2027, the debut year.">[1]</a></sup></th><th>Position</th></tr>
+      <tr id="m-yewon"><td class="c"><b>Yewon</b></td><td class="c">South Korea</td><td class="c">Feb 14, 2008 (20)</td><td>Leader, producing, lead vocal</td></tr>
+      <tr id="m-seoa"><td class="c"><b>Seoa</b></td><td class="c">South Korea</td><td class="c">Sep 14, 2008 (20)</td><td>Main vocal</td></tr>
+      <tr id="m-hina"><td class="c"><b>Hina</b></td><td class="c">Japan</td><td class="c">Mar 3, 2009 (19)</td><td>Visual, dance</td></tr>
+      <tr id="m-chaewon"><td class="c"><b>Chaewon</b></td><td class="c">South Korea</td><td class="c">Jan 23, 2010 (18)</td><td>Main vocal</td></tr>
+      <tr id="m-yuna"><td class="c"><b>Yuna</b></td><td class="c">South Korea · USA</td><td class="c">Nov 19, 2010 (18)</td><td>Visual, center, English speaker</td></tr>
+      <tr id="m-haru"><td class="c"><b>Haru</b></td><td class="c">Japan</td><td class="c">Apr 2, 2011 (17)</td><td>Main dancer</td></tr>
+      <tr id="m-raon"><td class="c"><b>Raon</b></td><td class="c">South Korea</td><td class="c">Jun 18, 2011 (17)</td><td>Visual, vocal</td></tr>
+    </table></div>
+
+    <details class="fold">
+      <summary>[ Show · Hide member profiles ]</summary>
+      <div style="padding:4px 14px 2px">
+        <div class="wt-wrap"><table class="wt profile">
+          <tr class="head"><th colspan="2">YEWON 예원</th></tr>
+          <tr><th>Full name</th><td>Seo Yewon (서예원)</td></tr>
+          <tr><th>Position</th><td>Leader, producing, lead vocal</td></tr>
+          <tr><th>Nicknames</th><td>On-Cap ("Captain ON"), Leader Bunny</td></tr>
+          <tr><th>About</th><td>The oldest member and leader. She took part in writing and composing the debut song 「Ready, Set, Go!」 and also handles album producing and vocal directing, making her the group's musical center. She knows each member's strengths better than anyone, and she is an all-rounder who can both sing and dance.</td></tr>
+        </table></div>
+        <div class="wt-wrap"><table class="wt profile">
+          <tr class="head"><th colspan="2">SEOA 서아</th></tr>
+          <tr><th>Full name</th><td>Park Seoa (박서아)</td></tr>
+          <tr><th>Position</th><td>Main vocal</td></tr>
+          <tr><th>Nicknames</th><td>Seo-nyang ("Kitty Seo"), Human Jukebox</td></tr>
+          <tr><th>About</th><td>The main vocalist who carries the high notes in the bridge, with a clear and powerful voice. As one of the two oldest members alongside Yewon, she looks after the younger members like a mom.</td></tr>
+        </table></div>
+        <div class="wt-wrap"><table class="wt profile">
+          <tr class="head"><th colspan="2">HINA 히나</th></tr>
+          <tr><th>Full name</th><td>Sakurai Hina (桜井ひな)</td></tr>
+          <tr><th>Position</th><td>Visual, dance</td></tr>
+          <tr><th>Nicknames</th><td>Hime ("Princess"), Hina-tan</td></tr>
+          <tr><th>About</th><td>A visual member from Japan. She learned ballet from a young age, which gives her precise, clean dance lines. Her Korean pronunciation is remarkably accurate. She is the quietest member of the group.<sup class="fn"><a href="#fn2" id="r2" title="Her birthday, March 3, falls on Hinamatsuri (ひな祭り), the Japanese festival celebrating girls' growth.">[2]</a></sup></td></tr>
+        </table></div>
+        <div class="wt-wrap"><table class="wt profile">
+          <tr class="head"><th colspan="2">CHAEWON 채원</th></tr>
+          <tr><th>Full name</th><td>Hyun Chaewon (현채원)</td></tr>
+          <tr><th>Position</th><td>Main vocal</td></tr>
+          <tr><th>Nicknames</th><td>Chae-chae, Senior Chaewon</td></tr>
+          <tr><th>About</th><td>A main vocalist who leads the vocal line with Seoa. She has perfect pitch. Thanks to her cool, handsome looks, fans often say they want to call her "Senior Chaewon," like a popular upperclassman at school.</td></tr>
+        </table></div>
+        <div class="wt-wrap"><table class="wt profile">
+          <tr class="head"><th colspan="2">YUNA 유나</th></tr>
+          <tr><th>Full name</th><td>Kim Yuna (김유나)</td></tr>
+          <tr><th>Position</th><td>Visual, center, English speaker</td></tr>
+          <tr><th>Nicknames</th><td>Baby Bunny, Yu-nabi ("Yuna Butterfly")</td></tr>
+          <tr><th>About</th><td>The face and center of the group, and the first member revealed in the debut visual films. Fluent in English, she gives the group's English acceptance speeches at award shows and handles overseas interviews. She looks like a princess, but inside she is a playful tomboy full of energy and variety-show sense.</td></tr>
+        </table></div>
+        <div class="wt-wrap"><table class="wt profile">
+          <tr class="head"><th colspan="2">HARU 하루</th></tr>
+          <tr><th>Full name</th><td>Hinomori Haru (日野森春)</td></tr>
+          <tr><th>Position</th><td>Main dancer</td></tr>
+          <tr><th>Nicknames</th><td>Harung-i, Dancing Mochi</td></tr>
+          <tr><th>About</th><td>The main dancer who leads the dance break, and the group's lovable, dessert-loving youngest member. She is known as the magician of the group's variety show CHANNEL:ON.<sup class="fn"><a href="#fn3" id="r3" title="Haru (はる) means spring (春) in Japanese. The group debuted in cherry blossom season.">[3]</a></sup></td></tr>
+        </table></div>
+        <div class="wt-wrap"><table class="wt profile">
+          <tr class="head"><th colspan="2">RAON 라온</th></tr>
+          <tr><th>Full name</th><td>Lee Raon (이라온)</td></tr>
+          <tr><th>Position</th><td>Visual, vocal</td></tr>
+          <tr><th>Nicknames</th><td>Oni, Lion, Tone Fairy</td></tr>
+          <tr><th>About</th><td>A visual member whose strength is her clear vocal tone. She is the "intro fairy" who opens the songs. As YOUTH:ON's youngest, she gets plenty of love from her older members.</td></tr>
+        </table></div>
+      </div>
+    </details>
+
+    <h3 class="sec" id="s2-1"><span class="n">2.1.</span>Member chemistry<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>The relationships between members come through mainly on the variety show CHANNEL:ON and on Weverse Live, and they are an important part of what keeps fans attached to the group. The pairings on stage (parts and positions) are designed to overlap with the pairings off stage (age and nationality).</p>
+      <p>The table below lists the nickname fans use for each pair of members. Find the cell where a row and a column meet. Most names are Korean wordplay on the two members' names, with the suffix "-z" (즈) meaning "the duo."</p>
+      <details class="fold">
+        <summary>[ Show · Hide ]</summary>
+        <div style="padding:4px 14px 2px">
+          <div class="wt-wrap"><table class="wt chem">
+            <tr class="head"><th>YOUTH:ON</th><th>Yewon</th><th>Seoa</th><th>Hina</th><th>Chaewon</th><th>Yuna</th><th>Haru</th><th>Raon</th></tr>
+            <tr><th>Yewon</th><td class="self"><img src="images/members/yewon.jpg" alt="Yewon"></td><td>Healingz<sup class="fn"><a href="#fn4" id="r4" title="From Seoa saying on Weverse Live, “Yewon is my healing.”">[4]</a></sup></td><td>Forever-z</td><td>Two-Wonz</td><td>Kinder-z</td><td>Day-One-z</td><td>Eldest-Youngest-z</td></tr>
+            <tr><th>Seoa</th><td>Healingz</td><td class="self"><img src="images/members/seoa.jpg" alt="Seoa"></td><td>Seohiz</td><td>Main-Vocal-z</td><td>Milk-z</td><td>Ruaz</td><td>Araz</td></tr>
+            <tr><th>Hina</th><td>Forever-z</td><td>Seohiz</td><td class="self"><img src="images/members/hina.jpg" alt="Hina"></td><td>Chaenaz</td><td>Nanaz</td><td>Hiruz</td><td>Hinaonz</td></tr>
+            <tr><th>Chaewon</th><td>Two-Wonz</td><td>Main-Vocal-z</td><td>Chaenaz</td><td class="self"><img src="images/members/chaewon.jpg" alt="Chaewon"></td><td>Hot-Choco-z<sup class="fn"><a href="#fn5" id="r5" title="From Yuna saying on Weverse Live, “Chaewon looks like someone who'd drink iced americanos, but she drinks hot chocolate every day. So I steal it from her.”">[5]</a></sup></td><td>Wonhaz</td><td>Wonnie-Onnie</td></tr>
+            <tr><th>Yuna</th><td>Kinder-z</td><td>Milk-z</td><td>Nanaz</td><td>Hot-Choco-z</td><td class="self"><img src="images/members/yuna.jpg" alt="Yuna"></td><td>Yuruz</td><td>Yuonz</td></tr>
+            <tr><th>Haru</th><td>Day-One-z</td><td>Ruaz</td><td>Hiruz</td><td>Wonhaz</td><td>Yuruz</td><td class="self"><img src="images/members/haru.jpg" alt="Haru"></td><td>Maknae-z</td></tr>
+            <tr><th>Raon</th><td>Eldest-Youngest-z</td><td>Araz</td><td>Hinaonz</td><td>Wonnie-Onnie</td><td>Yuonz</td><td>Maknae-z</td><td class="self"><img src="images/members/raon.jpg" alt="Raon"></td></tr>
+          </table></div>
+          <p class="footnote">Wordplay notes: <b>Forever-z</b> (영원히즈): Ye<i>won</i> + <i>Hi</i>na sounds like 영원히, "forever." <b>Two-Wonz</b> (투원즈): two members whose names end in "-won." <b>Kinder-z</b> (유치원즈): Yu + Ye<i>won</i> sounds like 유치원, "kindergarten." <b>Day-One-z</b> (1일즈): <i>il</i> (one) + <i>haru</i> (one day). <b>Milk-z</b> (우유즈): Seo<i>a</i> + <i>Yu</i>na echoes 우유, "milk." <b>Eldest-Youngest-z</b> (맏막즈) and <b>Maknae-z</b> (막내즈): the oldest with the youngest, and the two youngest.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ===== 3. Identity ===== -->
+  <h2 class="sec" id="s3"><span class="n">3.</span>Identity<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+
+    <h3 class="sec" id="s3-1"><span class="n">3.1.</span>Logo<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <figure class="logo-fig"><div class="ph logo-ph" data-file="images/logo_white.png"><img src="images/logo_white.png" alt="YOUTH:ON logo" onerror="this.parentElement.classList.add('missing')"></div></figure>
+      <p>The logo renders the name YOUTH:ON in shades of Nantucket Breeze, the official color. The "ON" is shaped like a switch in the on position, carrying the meaning of the name: switching a youth that had been turned off back on. The orbit line around the logo and the twinkling star stand for the keyword "dreams."</p>
+    </div>
+
+    <h3 class="sec" id="s3-2"><span class="n">3.2.</span>Group name<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p><b>YOUTH:ON</b> (유스온) combines <b>YOUTH</b> with <b>ON</b>, as in "to switch on," meaning to switch back on the youth that lives in everyone's heart. ON can also be read as the Korean <b>온 (溫)</b>, meaning "warm," so the name also suggests a warm youth.<sup class="fn"><a href="#fn6" id="r6" title="The colon (:) in the middle is meant to look like the ON mark on a power switch, and it appears in the logo as well.">[6]</a></sup></p>
+    </div>
+
+    <h3 class="sec" id="s3-3"><span class="n">3.3.</span>Greeting<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <div class="greeting">
+        <div class="line">“Ready, Set, YOUTH:ON! Hello, we are YOUTH:ON!”</div>
+        <div class="sub">On "YOUTH:ON," the members hold an OK hand sign up to their eyes and act as if flipping on a switch.</div>
+      </div>
+      <p>The greeting takes the debut song's starting signal, "Ready, Set, Go!", and swaps the last word for the group name. Leader Yewon usually calls out "Ready, Set," and all the members shout the rest together. Overseas, the first half stays the same and only the second half changes to the local language.</p>
+      <div class="wt-wrap"><table class="wt">
+        <tr class="head"><th style="width:110px">Language</th><th>Greeting</th></tr>
+        <tr><td class="c">Korean</td><td>Ready, Set, YOUTH:ON! 안녕하세요, 유스온입니다!</td></tr>
+        <tr><td class="c">English</td><td>Ready, Set, YOUTH:ON! Hello, we are YOUTH:ON!</td></tr>
+        <tr><td class="c">Japanese</td><td>Ready, Set, YOUTH:ON! こんにちは、ユースオンです！</td></tr>
+      </table></div>
+    </div>
+
+    <h3 class="sec" id="s3-4"><span class="n">3.4.</span>Official colors<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>The official color is <b>Nantucket Breeze</b> (#B7D1EA), a clear spring-sky blue. The secondary colors, Dreaming Sky (#D1E5F5) and Daylight (#FFFFFF), stand for the sky and the white shirts of the debut concept. Even when the concept changes, this color combination stays as the group's signature.</p>
+      <div class="palette">
+        <div class="chip"><div style="background:#B7D1EA"></div><div>Nantucket Breeze<br>#B7D1EA</div></div>
+        <div class="chip"><div style="background:#D1E5F5"></div><div>Dreaming Sky<br>#D1E5F5</div></div>
+        <div class="chip"><div style="background:#FFFFFF;border-bottom:1px solid var(--line)"></div><div>Daylight<br>#FFFFFF</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 4. Concept ===== -->
+  <h2 class="sec" id="s4"><span class="n">4.</span>Concept<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+    <p>YOUTH:ON's core concept is <b>“the beauty of the days everyone remembers.”</b> Rather than copying the idols of the past, the group keeps what was good and updates what fell short. In one line: <b>“Music from the 2nd and 3rd generations, methods from the 4th and 5th.”</b></p>
+    <div class="wt-wrap"><table class="wt">
+      <tr class="head"><th style="width:24%">Category</th><th>Details</th></tr>
+      <tr><td class="c"><b>Kept from the<br>2nd/3rd gen</b></td><td>Solid vocals, performances built on sharp, perfectly synchronized choreography (kalgunmu), songs with a clear build to a climax, defined positions and teamwork, songs everyone can relate to</td></tr>
+      <tr><td class="c"><b>Changed from the<br>2nd/3rd gen</b></td><td>Extremely uneven line distribution by position → positions stay clear, but every member has solid skills and gets a similar share of lines<br>Limited fan communication → frequent contact through Weverse DMs and live streams, plus a range of original content, to close the distance with fans<br>Weak overseas strategy → targeting overseas markets through multinational members</td></tr>
+      <tr><td class="c"><b>Taken from the<br>4th/5th gen</b></td><td>A YouTube strategy built on original content, a group identity that holds even when the concept changes, targeting overseas markets, diverse fan communication</td></tr>
+    </table></div>
+    <div class="wt-wrap"><table class="wt">
+      <tr><th style="width:24%">Keywords</th><td>Youth · brightness · dreams</td></tr>
+      <tr><th>Mood</th><td>Innocent and clear, the freshness of a school in spring</td></tr>
+    </table></div>
+
+    <h3 class="sec" id="s4-1"><span class="n">4.1.</span>Target and positioning<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <div class="wt-wrap"><table class="wt">
+        <tr><th style="width:24%">Core target</th><td>People in their 20s and 30s who grew up watching 2nd- and 3rd-generation idols</td></tr>
+        <tr><th>Extended target</th><td>Everyone who has been through their youth or is going through it now, including teenagers</td></tr>
+        <tr><th>Overseas target</th><td>Japan. Innocent-concept K-pop is well received there: ILLIT's Japanese original song 'Almond Chocolate' became the theme song of a Japanese film and passed 100 million streams in Japan.<sup class="fn"><a href="#fn7" id="r7" title="'Almond Chocolate' is the theme song of the Japanese film 『顔だけじゃ好きになりません』. It was certified Gold for streaming by the Recording Industry Association of Japan in August 2025 and passed 100 million cumulative streams in Japan in March 2026. Sources: Sports Kyunghyang (2026.03.11), Asia Economy (2025.08.28)">[7]</a></sup> The steady popularity of anime set in youth also fits YOUTH:ON's concept.</td></tr>
+      </table></div>
+      <p>Where other groups' nostalgia borrows the feel of eras their audiences never lived through, such as the 1990s or Y2K, YOUTH:ON calls back the 2010s that we all remember: the youth we spent alongside 2nd- and 3rd-generation idols.</p>
+    </div>
+  </div>
+
+  <!-- ===== 5. Discography ===== -->
+  <h2 class="sec" id="s5"><span class="n">5.</span>Discography<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+    <div class="album">
+      <figure class="ph ratio-1" data-file="images/album_cover.jpg"><img src="images/album_cover.jpg" alt="TICKET TO DREAMING album cover" onerror="this.parentElement.classList.add('missing')"></figure>
+      <div class="wt-wrap"><table class="wt">
+        <tr class="head"><th colspan="3">1st Mini Album 『TICKET TO DREAMING』</th></tr>
+        <tr><th style="width:84px;white-space:nowrap">Release</th><td colspan="2">March 22, 2027</td></tr>
+        <tr><th>Title track</th><td colspan="2">Ready, Set, Go!</td></tr>
+        <tr><th>Producers</th><td colspan="2">Yewon (YOUTH:ON), SKYLINE production team</td></tr>
+        <tr class="head"><th>Track</th><th>Title</th><th style="width:90px">Note</th></tr>
+        <tr><td class="c">1</td><td><b>Ready, Set, Go!</b></td><td class="c">Title track</td></tr>
+        <tr><td class="c">2</td><td>Cloud Nine</td><td></td></tr>
+        <tr><td class="c">3</td><td>Amusement Park (놀이공원)</td><td></td></tr>
+        <tr><td class="c">4</td><td>Hoping to Reach You (너에게 닿기를)</td><td></td></tr>
+        <tr><td class="c">5</td><td>Utopia</td><td></td></tr>
+      </table></div>
+    </div>
+    <p>The album title 『TICKET TO DREAMING』 means a ticket for a journey into dreams. The cover marks the start of that journey with a train ticket, a suitcase, and a paper airplane on a desk in front of a school field with cherry trees in bloom.</p>
+
+    <h3 class="sec" id="s5-1"><span class="n">5.1.</span>Ready, Set, Go!<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <div class="song">
+        <div class="song-media">
+          <figure class="ph ratio-1 song-cover" data-file="images/album_cover.jpg"><img src="images/album_cover.jpg" alt="TICKET TO DREAMING album cover" onerror="this.parentElement.classList.add('missing')"></figure>
+          <div class="song-play">
+            <div class="song-np">NOW PLAYING · DEMO</div>
+            <div class="song-np-title">Ready, Set, Go!</div>
+            <div class="song-np-artist">YOUTH:ON</div>
+            <audio controls preload="none" src="audio/ready-set-go.mp3"></audio>
+            <div class="hint">If the audio doesn't play, <a href="https://suno.com/s/xKOPOChbBITwwjP1" id="suno-link" target="_blank" rel="noopener">listen on Suno</a></div>
+          </div>
+        </div>
+        <div class="song-head">
+          <div class="song-title">Ready, Set, Go!</div>
+          <div class="song-chips"><span class="song-chip">Title track</span><span class="song-chip">2027.03.22</span><span class="song-chip">Idol pop · Synth-pop</span><span class="song-chip">140 BPM</span></div>
+          <p class="song-desc">The title track of YOUTH:ON's 1st Mini Album 『TICKET TO DREAMING』. Opening with the starting signal <b>“Ready, Set, Go!”</b>, the song paints <b>the first scene of youth</b>, running toward a dream, as lively as a spring sports day at school. It is filled with clear, innocent vocals and has a <b>clear build to a climax</b> like the girl-group songs of the 2nd and 3rd generations. <span class="m ro">Raon</span>'s voice opens the song; in the bridge, <span class="m ro">Raon</span> and <span class="m yn">Yuna</span> build the emotion with “Someday, when we miss today / will you remember us as we are now,” and after <span class="m sa">Seoa</span>'s high note the song bursts into a final chorus one key higher, with <b>all seven members in unison</b> and ad-libs from <span class="m sa">Seoa</span> and <span class="m cw">Chaewon</span>. The nostalgia that this moment will one day become a fond memory runs through the whole song, delivering the group's vision most directly: “Ah, this is what idols were.”</p>
+          <p class="song-desc">Leader <span class="m yw">Yewon</span> <b>co-wrote and co-composed</b> the song with the SKYLINE production team. Knowing the voices and strengths of all seven members up close, she also shaped the song structure, the line distribution, and the vocal directing, so that every member gets a similar share of the song to show her strengths. Yewon took part in producing the entire debut album and serves as <b>the anchor of YOUTH:ON's musical identity</b>.</p>
+        </div>
+        <details class="fold song-lyrics">
+          <summary>[ Show lyrics ]</summary>
+          <div class="lyr-legend"><span class="m yw">Yewon</span><span class="m sa">Seoa</span><span class="m hn">Hina</span><span class="m cw">Chaewon</span><span class="m yn">Yuna</span><span class="m hr">Haru</span><span class="m ro">Raon</span><span class="m all">All</span></div>
+          <p class="lyr-note">Sung in Korean. The grey line under each lyric is an English translation.</p>
+          <div class="lyrics lyr"><span class="tag">[Intro]</span>
+<span class="m ro">Ready, Set, Go!</span>
+<span class="m ro">Oh-oh, oh-oh!</span>
+<span class="m ro">Ready, Set, Go!</span>
+
+<span class="tag">[Verse 1]</span>
+<span class="m yn">햇살이 내려앉은 운동화</span>
+<span class="tr">Sneakers kissed by the sunlight</span>
+<span class="m yn">괜히 두근대는 아침이야</span>
+<span class="tr">A morning that makes my heart race for no reason</span>
+<span class="m hn">어제보다 조금 빠른 발걸음</span>
+<span class="tr">Steps a little quicker than yesterday</span>
+<span class="m hn">왠지 좋은 일이 생길 것 같아</span>
+<span class="tr">Somehow I feel something good will happen</span>
+
+<span class="tag">[Pre-Chorus]</span>
+<span class="m yw">조금 서툴러도 괜찮아</span>
+<span class="tr">It's okay to be a little clumsy</span>
+<span class="m yw">정해진 길은 없으니까</span>
+<span class="tr">There's no set path anyway</span>
+<span class="m cw">하나 둘 셋, 숨을 크게 쉬고</span>
+<span class="tr">One, two, three, take a deep breath</span>
+<span class="m cw">저 푸른빛을 향해</span>
+<span class="tr">Toward that blue light</span>
+
+<span class="tag">[Chorus]</span>
+<span class="m all">Ready, Set, Go!</span>
+<span class="m sa">저 하늘 끝까지 달려가</span>
+<span class="tr">Run to the end of the sky</span>
+<span class="m sa">바람을 따라 펼쳐지는</span>
+<span class="tr">Unfolding along with the wind</span>
+<span class="m hr">우리의 새로운 세상</span>
+<span class="tr">Our brand-new world</span>
+<span class="m all">Ready, Set, Go!</span>
+<span class="m yw">더 크게 내일을 외쳐 봐</span>
+<span class="tr">Shout out tomorrow even louder</span>
+<span class="m yw">너와 나 함께라면</span>
+<span class="tr">As long as you and I are together</span>
+<span class="m hn">세상 모든 순간이</span>
+<span class="tr">Every moment in the world</span>
+<span class="m hn">우리의 노래가 될 거야</span>
+<span class="tr">Will become our song</span>
+<span class="m cw">가장 푸른 오늘을 지나</span>
+<span class="tr">Through the bluest of todays</span>
+<span class="m all">Ready, Set, Go!</span>
+
+<span class="tag">[Verse 2]</span>
+<span class="m hr">조금 길을 잃어도 뭐 어때</span>
+<span class="tr">So what if we lose our way a little</span>
+<span class="m hr">모르는 풍경도 좋은 걸</span>
+<span class="tr">Even unfamiliar views are nice</span>
+<span class="m ro">넘어지면 웃으며 일어나</span>
+<span class="tr">If we fall, we get up laughing</span>
+<span class="m ro">흙 묻은 무릎도 추억이야</span>
+<span class="tr">Even muddy knees become memories</span>
+
+<span class="tag">[Pre-Chorus]</span>
+<span class="m yn">가끔 비가 내려도 괜찮아</span>
+<span class="tr">It's okay if it rains sometimes</span>
+<span class="m yn">구름 뒤엔 햇살이 있으니까</span>
+<span class="tr">There's sunshine behind the clouds</span>
+<span class="m sa">하나 둘 셋, 서로를 마주 보고</span>
+<span class="tr">One, two, three, we look at each other</span>
+<span class="m sa">저 눈부신 빛을 향해</span>
+<span class="tr">Toward that dazzling light</span>
+
+<span class="tag">[Chorus]</span>
+<span class="m all">Ready, Set, Go!</span>
+<span class="m cw">저 하늘 끝까지 달려가</span>
+<span class="tr">Run to the end of the sky</span>
+<span class="m cw">바람을 따라 펼쳐지는</span>
+<span class="tr">Unfolding along with the wind</span>
+<span class="m hn">우리의 새로운 세상</span>
+<span class="tr">Our brand-new world</span>
+<span class="m all">Ready, Set, Go!</span>
+<span class="m hr">더 크게 내일을 외쳐 봐</span>
+<span class="tr">Shout out tomorrow even louder</span>
+<span class="m hr">너와 나 함께라면</span>
+<span class="tr">As long as you and I are together</span>
+<span class="m sa">세상 모든 순간이</span>
+<span class="tr">Every moment in the world</span>
+<span class="m sa">우리의 노래가 될 거야</span>
+<span class="tr">Will become our song</span>
+<span class="m yw">가장 푸른 오늘을 지나</span>
+<span class="tr">Through the bluest of todays</span>
+<span class="m all">Ready, Set, Go!</span>
+
+<span class="tag">[Dance Break]</span>
+<span class="m hr">Oh-oh, oh-oh!</span>
+<span class="m hn">We're young, we're free!</span>
+
+<span class="tag">[Bridge]</span>
+<span class="m ro">언젠가 오늘이 그리워질 때</span>
+<span class="tr">Someday, when we miss today</span>
+<span class="m ro">지금의 우리를 기억해 줄래</span>
+<span class="tr">Will you remember us as we are now</span>
+<span class="m yn">아무것도 두렵지 않았던</span>
+<span class="tr">When nothing could scare us</span>
+<span class="m yn">이토록 눈부신 순간을</span>
+<span class="tr">This dazzling moment</span>
+<span class="m yw">수많은 계절이 흘러간대도</span>
+<span class="tr">Even as countless seasons pass</span>
+<span class="m cw">우리의 꿈은 바래지 않도록</span>
+<span class="tr">So that our dreams never fade</span>
+<span class="m sa hi">끝없이 펼쳐질 우리의 내일로!</span>
+<span class="tr">Into our endless tomorrow!</span>
+
+<span class="tag">[Final Chorus]</span>
+<span class="m all">Ready, Set, Go!</span>
+<span class="m all">저 하늘 너머로 달려가</span>
+<span class="tr">Run beyond that sky</span>
+<span class="m all">찬란한 빛을 가득 안고</span>
+<span class="tr">Arms full of brilliant light</span>
+<span class="m all">꿈꾸던 세상을 만나</span>
+<span class="tr">Meeting the world we dreamed of</span>
+<span class="m sa ad">(Oh-oh-oh~)</span>
+<span class="m all">Ready, Set, Go!</span>
+<span class="m all">더 크게 우리의 꿈을 외쳐</span>
+<span class="tr">Shout our dream even louder</span>
+<span class="m all">세상 모든 순간이</span>
+<span class="tr">Every moment in the world</span>
+<span class="m all">영원한 노래가 될 거야</span>
+<span class="tr">Will become an everlasting song</span>
+<span class="m cw ad">(영원히~)</span>
+<span class="tr">(Forever~)</span>
+<span class="m all">가장 푸른 우리의 청춘</span>
+<span class="tr">Our bluest youth</span>
+<span class="m all">지금 시작되는 이야기</span>
+<span class="tr">A story that begins right now</span>
+
+<span class="m sa hi">Fly away!</span>
+<span class="m cw hi">Forever young!</span>
+
+<span class="tag">[Outro]</span>
+<span class="m yn">Our youth is on!</span>
+<span class="m all">Ready, Set, Go!</span></div>
+        </details>
+      </div>
+    </div>
+
+    <h3 class="sec" id="s5-2"><span class="n">5.2.</span>Musical style<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>Unlike the easy-listening sound that has become mainstream in recent K-pop, YOUTH:ON's music aims for <b>a clear build to a climax</b>, like 2nd- and 3rd-generation girl-group songs. The verses and pre-choruses build anticipation with clear, soft, innocent vocals; the emotion rises from the bridge and bursts in the final chorus.</p>
+      <ul>
+        <li><b>Vocals:</b> Singing only, no rap. Solo parts with clear tones and a strong group chorus</li>
+        <li><b>Bridge:</b> Starts with Raon's soft tone and passes through Yuna, Yewon, and Chaewon to reach the climax with Seoa's high note</li>
+        <li><b>Final chorus:</b> A key change up one step, with all members singing in unison and the main vocalists' high ad-libs on top</li>
+        <li><b>Sound:</b> Bright synths, piano, and light, upbeat drums</li>
+      </ul>
+    </div>
+
+    <h3 class="sec" id="s5-3"><span class="n">5.3.</span>Song structure and line distribution<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <div class="wt-wrap"><table class="wt">
+        <tr class="head"><th style="width:24%">Section</th><th>Members</th><th>Intent</th></tr>
+        <tr><td class="c">Intro</td><td><span class="m ro">Raon</span></td><td>The official "tone fairy" Raon gives the “Ready, Set, Go!” starting signal with her clear voice</td></tr>
+        <tr><td class="c">Verse 1</td><td><span class="m yn">Yuna</span> → <span class="m hn">Hina</span></td><td>Center Yuna opens the first verse and sets the group's image</td></tr>
+        <tr><td class="c">Pre-Chorus 1</td><td><span class="m yw">Yewon</span> → <span class="m cw">Chaewon</span></td><td>Builds anticipation before the chorus on solid vocals</td></tr>
+        <tr><td class="c">Chorus 1</td><td><span class="m sa">Seoa</span> / <span class="m hr">Haru</span> / <span class="m yw">Yewon</span> / <span class="m hn">Hina</span> / <span class="m cw">Chaewon</span> + All</td><td>Lines are split, and everyone sings “Ready, Set, Go!” together</td></tr>
+        <tr><td class="c">Verse 2</td><td><span class="m hr">Haru</span> → <span class="m ro">Raon</span></td><td></td></tr>
+        <tr><td class="c">Pre-Chorus 2</td><td><span class="m yn">Yuna</span> → <span class="m sa">Seoa</span></td><td></td></tr>
+        <tr><td class="c">Chorus 2</td><td><span class="m cw">Chaewon</span> / <span class="m hn">Hina</span> / <span class="m hr">Haru</span> / <span class="m sa">Seoa</span> / <span class="m yw">Yewon</span> + All</td><td>A different combination from the first chorus</td></tr>
+        <tr><td class="c">Dance Break</td><td><span class="m hr">Haru</span> → <span class="m hn">Hina</span></td><td>Spotlights the dance line's performance</td></tr>
+        <tr><td class="c"><b>Bridge</b></td><td><b class="m ro">Raon</b> → <b class="m yn">Yuna</b> → <span class="m yw">Yewon</span> → <span class="m cw">Chaewon</span> → <b class="m sa">Seoa (high note)</b></td><td>Builds the emotion to the climax, topped by a soaring high note from a skilled main vocalist</td></tr>
+        <tr><td class="c"><b>Final Chorus</b></td><td><b>All in unison</b> + high ad-libs by <span class="m sa">Seoa</span> and <span class="m cw">Chaewon</span></td><td>Key change, an uplifting finish</td></tr>
+        <tr><td class="c">Outro</td><td><span class="m yn">Yuna</span> → All</td><td>The center says “Our youth is on!” and everyone closes together</td></tr>
+      </table></div>
+      <p>Because every member has above-average vocal skills, the choruses and verses are shared evenly.<sup class="fn"><a href="#fn8" id="r8" title="Positions are clearly divided as in 2nd- and 3rd-generation groups, on the premise that every member has solid vocal and performance skills.">[8]</a></sup></p>
+    </div>
+  </div>
+
+  <!-- ===== 6. Visuals and styling ===== -->
+  <h2 class="sec" id="s6"><span class="n">6.</span>Visuals and styling<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+
+    <h3 class="sec" id="s6-1"><span class="n">6.1.</span>Debut concept<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>The debut concept is <b>“a school in spring with cherry blossoms, soap bubbles under a clear sky, youth in white shirts.”</b> The innocent school-uniform concept defined 2nd- and 3rd-generation girl groups; YOUTH:ON reworks it with film-photo colors and present-day styling.</p>
+      <div class="grid grid-2">
+        <figure><div class="ph ratio-4-5" data-file="images/group_concept.jpg"><img src="images/group_concept.jpg" alt="Group concept photo" onerror="this.parentElement.classList.add('missing')"></div><figcaption>Debut group concept photo</figcaption></figure>
+        <figure><div class="ph ratio-4-5" data-file="images/concept_board.jpg"><img src="images/concept_board.jpg" alt="Concept board" onerror="this.parentElement.classList.add('missing')"></div><figcaption>Debut concept board</figcaption></figure>
+      </div>
+      <div class="wt-wrap"><table class="wt">
+        <tr class="head"><th style="width:24%">Element</th><th>Details</th></tr>
+        <tr><td class="c">Setting</td><td>A school field in spring, a classroom blackboard, a grassy hill</td></tr>
+        <tr><td class="c">Motifs</td><td>Cherry blossoms, soap bubbles, clear skies, blackboard doodles</td></tr>
+        <tr><td class="c">Photo tone</td><td>Film-camera look, natural light, slightly faded colors</td></tr>
+      </table></div>
+    </div>
+
+    <h3 class="sec" id="s6-2"><span class="n">6.2.</span>Outfits<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>School uniforms based on white shirts and navy pleated skirts. <b>The frame is unified while the details differ by member</b>, updating the identical group outfits of the 2nd and 3rd generations for today. Outer layers such as cardigans, zip-up hoodies, and gym jackets are all in the sky-blue family of the official color, so the members read as one group when they stand together.</p>
+      <div class="grid grid-7">
+        <figure><div class="ph ratio-2-3" data-file="images/members/full/yewon.jpg"><img src="images/members/full/yewon.jpg" alt="Yewon's outfit" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Yewon</b><br>Cardigan + necktie</figcaption></figure>
+        <figure><div class="ph ratio-2-3" data-file="images/members/full/seoa.jpg"><img src="images/members/full/seoa.jpg" alt="Seoa's outfit" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Seoa</b><br>Boxy shirt</figcaption></figure>
+        <figure><div class="ph ratio-2-3" data-file="images/members/full/hina.jpg"><img src="images/members/full/hina.jpg" alt="Hina's outfit" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Hina</b><br>Classic uniform</figcaption></figure>
+        <figure><div class="ph ratio-2-3" data-file="images/members/full/chaewon.jpg"><img src="images/members/full/chaewon.jpg" alt="Chaewon's outfit" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Chaewon</b><br>Zip-up hoodie</figcaption></figure>
+        <figure><div class="ph ratio-2-3" data-file="images/members/full/yuna.jpg"><img src="images/members/full/yuna.jpg" alt="Yuna's outfit" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Yuna</b><br>Big ribbon</figcaption></figure>
+        <figure><div class="ph ratio-2-3" data-file="images/members/full/haru.jpg"><img src="images/members/full/haru.jpg" alt="Haru's outfit" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Haru</b><br>Gym jacket over uniform</figcaption></figure>
+        <figure><div class="ph ratio-2-3" data-file="images/members/full/raon.jpg"><img src="images/members/full/raon.jpg" alt="Raon's outfit" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>Raon</b><br>Headband</figcaption></figure>
+      </div>
+    </div>
+
+    <h3 class="sec" id="s6-3"><span class="n">6.3.</span>Mood board<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <figure class="mood-main"><div class="ph ratio-4-5" data-file="images/moodboard.png"><img src="images/moodboard.png" alt="YOUTH:ON debut concept mood board" onerror="this.parentElement.classList.add('missing')"></div><figcaption>Debut concept mood board: cherry blossoms, classroom, school field, soap bubbles, ticket, official color palette</figcaption></figure>
+      <div class="grid grid-5">
+        <figure class="ph ratio-3-4" data-file="images/무드1.jpg"><img src="images/무드1.jpg" alt="Reference image 1" onerror="this.parentElement.classList.add('missing')"></figure>
+        <figure class="ph ratio-3-4" data-file="images/무드2.jpg"><img src="images/무드2.jpg" alt="Reference image 2" onerror="this.parentElement.classList.add('missing')"></figure>
+        <figure class="ph ratio-3-4" data-file="images/무드3.jpg"><img src="images/무드3.jpg" alt="Reference image 3" onerror="this.parentElement.classList.add('missing')"></figure>
+        <figure class="ph ratio-3-4" data-file="images/무드4.jpg"><img src="images/무드4.jpg" alt="Reference image 4" onerror="this.parentElement.classList.add('missing')"></figure>
+        <figure class="ph ratio-3-4" data-file="images/무드5.jpg"><img src="images/무드5.jpg" alt="Reference image 5" onerror="this.parentElement.classList.add('missing')"></figure>
+      </div>
+      <p class="footnote">Reference photos of real people (not the members).<sup class="fn"><a href="#fn9" id="r9" title="Source: Pinterest (mood board reference images 1–5)">[9]</a></sup></p>
+    </div>
+
+    <h3 class="sec" id="s6-4"><span class="n">6.4.</span>Stage<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>The debut stage is set on a recreation of <b>a school field in spring</b>. Petals drift from cherry trees on both sides, and a clear sky fills the LED screen at the back. In the chorus, with “Ready, Set, Go!”, <b>soap bubbles burst</b> and fill the whole stage with sky blue and white.</p>
+      <figure class="ph ratio-16-9" data-file="images/stage.jpg"><img src="images/stage.jpg" alt="Stage concept" onerror="this.parentElement.classList.add('missing')"></figure>
+      <figcaption>Debut stage concept image</figcaption>
+    </div>
+  </div>
+
+  <!-- ===== 7. Activities ===== -->
+  <h2 class="sec" id="s7"><span class="n">7.</span>Activities<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+
+    <h3 class="sec" id="s7-1"><span class="n">7.1.</span>Debut promotion<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>A <b>mood film</b> capturing the group's overall atmosphere comes first, followed by <b>visual films</b> revealing the members one by one, starting with center Yuna.</p>
+      <figure class="film"><div class="ph ratio-16-9" data-file="images/yuna-visualflim.png"><img src="images/yuna-visualflim.png" alt="Visual film #01 Yuna thumbnail" onerror="this.parentElement.classList.add('missing')"></div><figcaption>Visual film #01 Yuna thumbnail (released 02.24)</figcaption></figure>
+      <div class="promo">
+        <div class="timeline">
+          <div><b>2027.02.22</b> Mood film</div>
+          <div><b>2027.02.24</b> Visual film #1 Yuna</div>
+          <div><b>2027.02.26</b> Visual film #2 Raon</div>
+          <div><b>2027.02.28</b> Visual film #3 Hina</div>
+          <div><b>2027.03.02</b> Visual film #4 Haru</div>
+          <div><b>2027.03.04</b> Visual film #5 Chaewon</div>
+          <div><b>2027.03.06</b> Visual film #6 Seoa</div>
+          <div><b>2027.03.08</b> Visual film #7 Yewon</div>
+          <div><b>2027.03.10</b> Tracklist</div>
+          <div><b>2027.03.13</b> Concept photos</div>
+          <div><b>2027.03.17</b> Music video teaser</div>
+          <div><b>2027.03.22</b> Debut (album release, music video)</div>
+        </div>
+        <figure><div class="ph ratio-4-5" data-file="images/tracklist.jpg"><img src="images/tracklist.jpg" alt="Tracklist poster" onerror="this.parentElement.classList.add('missing')"></div><figcaption>Tracklist poster (released 03.10)</figcaption></figure>
+      </div>
+    </div>
+
+    <h3 class="sec" id="s7-2"><span class="n">7.2.</span>Original content<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <div class="grid grid-2 thumbs">
+        <figure><div class="ph ratio-16-9" data-file="images/channelon.png"><img src="images/channelon.png" alt="CHANNEL:ON thumbnail" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>CHANNEL:ON</b> thumbnail: cherry blossoms and sky blue, the group colors as they are</figcaption></figure>
+        <figure><div class="ph ratio-16-9" data-file="images/youthoff.png"><img src="images/youthoff.png" alt="YOUTH:OFF thumbnail" onerror="this.parentElement.classList.add('missing')"></div><figcaption><b>YOUTH:OFF</b> thumbnail: black-and-white and purple tones, as if the lights were off</figcaption></figure>
+      </div>
+      <div class="wt-wrap"><table class="wt">
+        <tr><th style="width:24%">CHANNEL:ON</th><td>YOUTH:ON's weekly variety show. It shows the members and their chemistry away from music and the stage. Easy to enjoy even for people who aren't idol fans, it serves as the entry point for new fans.</td></tr>
+        <tr><th>YOUTH:OFF</th><td>A behind-the-scenes series showing the members after the stage lights go off. Behind-the-scenes clips from recordings, music video shoots, music show waiting rooms, and more are uploaded regularly.</td></tr>
+      </table></div>
+    </div>
+
+    <h3 class="sec" id="s7-3"><span class="n">7.3.</span>Short-form challenge<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>The debut song 'Ready, Set, Go!' suits the new-school-year and sports-day seasons. Just as graduation challenges trend every graduation season, the group runs the <b>#ReadySetGo challenge</b> during the March school-entry season and the April–May sports-day season, using the point choreography on the chorus's starting signal, 'Ready, Set, Go!'. Students can join with friends in their school uniforms or gym clothes, extending the debut concept of a school in spring onto short-form platforms (TikTok, Reels, Shorts).</p>
+    </div>
+
+    <h3 class="sec" id="s7-4"><span class="n">7.4.</span>Overseas activities<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <ul>
+        <li><b>Japan:</b> The group aims for an official Japanese debut about one year after its Korean debut. Japanese members Hina and Haru lead local activities.</li>
+        <li><b>English-speaking markets:</b> Korean-American dual citizen Yuna gives English acceptance speeches at award shows and handles a range of overseas interviews.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 8. Fandom ===== -->
+  <h2 class="sec" id="s8"><span class="n">8.</span>Fandom<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+
+    <h3 class="sec" id="s8-1"><span class="n">8.1.</span>YOUNIZ<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>The official fandom name is <b>YOUNIZ</b> (유니즈). It is inspired by <b>UNISON</b>, the musical term for several voices singing the same note together, and means that YOUTH:ON and its fans, each with different voices and dreams, create one beautiful melody together.<sup class="fn"><a href="#fn10" id="r10" title="The final chorus of the debut song Ready, Set, Go! is also sung in unison by all members.">[10]</a></sup></p>
+    </div>
+
+    <h3 class="sec" id="s8-2"><span class="n">8.2.</span>Fan communication<span class="edit">[edit]</span></h3>
+    <div class="sec-body">
+      <p>Unlike the limited fan communication of the 2nd and 3rd generations, YOUTH:ON makes frequent, close communication centered on <b>Weverse</b> one of the group's strengths.</p>
+      <ul>
+        <li><b>Weverse DM:</b> Members send fans messages about their everyday lives</li>
+        <li><b>Weverse Live:</b> Frequent live streams to talk with fans in real time</li>
+        <li><b>Annual fan meeting:</b> A fan meeting every year to meet YOUNIZ in person</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===== 9. Trivia ===== -->
+  <h2 class="sec" id="s9"><span class="n">9.</span>Trivia<span class="edit">[edit]</span></h2>
+  <div class="sec-body">
+    <p><b>Group</b></p>
+    <ul>
+      <li>YOUTH:ON is SKYLINE's first girl group.</li>
+      <li>Every member trained for at least two and a half years before debut.</li>
+      <li>The members' average age at debut is 16.9 (international age).</li>
+      <li>The order in which they joined the agency: Chaewon → Yewon and Seoa → Hina → Raon → Yuna → Haru.</li>
+      <li>Dorm roommates: Yewon & Chaewon / Hina & Yuna / Seoa / Haru & Raon. The youngest pair, Haru and Raon, have the noisiest room; they keep chatting and playing until the older members tell them to go to sleep.</li>
+      <li>The members have matching friendship rings.</li>
+      <li>The variety show CHANNEL:ON and the behind-the-scenes series YOUTH:OFF both play on the "ON" in the group name.</li>
+    </ul>
+    <p><b>Members</b></p>
+    <details class="fold">
+      <summary>[ Show · Hide ]</summary>
+      <div style="padding:4px 14px 2px">
+        <ul>
+          <li><b>Yewon:</b> She started piano at age five and grew up being called a musical prodigy. She joined the agency on the same day as Seoa, and when Seoa wanted to quit as a trainee, Yewon held on to her, saying, "We can't do this without you." She has a driver's license.</li>
+          <li><b>Seoa:</b> Her nickname is "Seo-nyang" (Kitty Seo), and she really does have a cat. She was street-cast in her second year of middle school on her way to an English academy. She and Yewon were in the same class for all three years of high school. She takes part in writing lyrics.</li>
+          <li><b>Hina:</b> She has done ballet since she was four. Her childhood dream was to be a princess, so her nickname is "Hime" (姫, Japanese for princess). Her birthday, March 3, is the same day as Japan's Hinamatsuri.</li>
+          <li><b>Chaewon:</b> She speaks Chinese, and her specialties are cooking and baking. She is also Raon's vocal teacher, so if you listen closely, their vocal styles are similar. She adores Haru so much that her phone wallpaper is a photo of Haru.<sup class="fn"><a href="#fn11" id="r11" title="Apparently this makes Raon jealous.">[11]</a></sup></li>
+          <li><b>Yuna:</b> A Korean-American dual citizen, fluent in both Korean and English. Her MBTI is INFJ, but she is called the most extroverted member of the group. One of the biggest eaters among the members, she can eat up to three packs of ramyeon.</li>
+          <li><b>Haru:</b> Her name means spring (春) in Japanese, and the group also debuted in cherry blossom season. On her first day at the agency she got lost and asked a passerby in Japanese where the elevator was; that person happened to be Hina, so she found her way safely. She posts a selfie every day on Weverse with the tag #하루의하루 ("Haru's day").</li>
+          <li><b>Raon:</b> Her signature self-introduction is "Hello! The youngest of YOUTH:ON, ON! I'm Raon!" She talks extremely fast. She is great at taking photos and often takes pictures of the other members.</li>
+        </ul>
+      </div>
+    </details>
+    <div class="wt-wrap"><table class="wt">
+      <tr class="head"><th>Member</th><th>Yewon</th><th>Seoa</th><th>Hina</th><th>Chaewon</th><th>Yuna</th><th>Haru</th><th>Raon</th></tr>
+      <tr><th>MBTI</th><td class="c">ESTJ</td><td class="c">ISFP</td><td class="c">ENFJ</td><td class="c">ISTJ</td><td class="c">INFJ</td><td class="c">ESFP</td><td class="c">ENFP</td></tr>
+    </table></div>
+    <div class="wt-wrap"><table class="wt">
+      <tr class="head"><th style="width:24%">Tool</th><th>Used for</th></tr>
+      <tr><td class="c">Suno</td><td>Generating the debut song demo</td></tr>
+      <tr><td class="c">ChatGPT</td><td>First draft of the debut song lyrics</td></tr>
+      <tr><td class="c">Gemini</td><td>Generating member photos, concept photos, album cover, tracklist poster, and stage image</td></tr>
+      <tr><td class="c">Claude</td><td>Name ideas, writing prompts, building the wiki page</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ===== Footnotes ===== -->
+  <div class="footnotes">
+    <p id="fn1"><a class="back" href="#r1">[1]</a>Ages are given in Korean age as of 2027, the debut year.</p>
+    <p id="fn2"><a class="back" href="#r2">[2]</a>Her birthday, March 3, falls on Hinamatsuri (ひな祭り), the Japanese festival celebrating girls' growth.</p>
+    <p id="fn3"><a class="back" href="#r3">[3]</a>Haru (はる) means spring (春) in Japanese. The group debuted in cherry blossom season.</p>
+    <p id="fn4"><a class="back" href="#r4">[4]</a>From Seoa saying on Weverse Live, “Yewon is my healing.”</p>
+    <p id="fn5"><a class="back" href="#r5">[5]</a>From Yuna saying on Weverse Live, “Chaewon looks like someone who'd drink iced americanos, but she drinks hot chocolate every day. So I steal it from her.”</p>
+    <p id="fn6"><a class="back" href="#r6">[6]</a>The colon (:) in the middle is meant to look like the ON mark on a power switch, and it appears in the logo as well.</p>
+    <p id="fn7"><a class="back" href="#r7">[7]</a>'Almond Chocolate' is the theme song of the Japanese film 『顔だけじゃ好きになりません』. It was certified Gold for streaming by the Recording Industry Association of Japan in August 2025 and passed 100 million cumulative streams in Japan in March 2026. Sources: Sports Kyunghyang (2026.03.11), Asia Economy (2025.08.28)</p>
+    <p id="fn8"><a class="back" href="#r8">[8]</a>Positions are clearly divided as in 2nd- and 3rd-generation groups, on the premise that every member has solid vocal and performance skills.</p>
+    <p id="fn9"><a class="back" href="#r9">[9]</a>Source: Pinterest (mood board reference images 1–5)</p>
+    <p id="fn10"><a class="back" href="#r10">[10]</a>The final chorus of the debut song Ready, Set, Go! is also sung in unison by all members.</p>
+    <p id="fn11"><a class="back" href="#r11">[11]</a>Apparently this makes Raon jealous.</p>
+  </div>
+
+  <div class="clear"></div>
+</article>
+</main>
+
+<footer>This page describes a fictional artist created for a class assignment and is not related to any real person or organization.</footer>
+
+<script>
+  // 섹션 제목을 누르면 접기/펼치기 (나무위키 스타일)
+  document.querySelectorAll('h2.sec, h3.sec').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var body = h.nextElementSibling;
+      if (body && body.classList.contains('sec-body')) {
+        body.classList.toggle('hidden');
+        h.classList.toggle('closed');
+      }
+    });
+  });
+  // 접힌 섹션 안의 항목으로 이동하면 자동으로 펼치기
+  function openTo(id) {
+    var el = document.getElementById(id);
+    while (el) {
+      if (el.classList && el.classList.contains('sec-body') && el.classList.contains('hidden')) {
+        el.classList.remove('hidden');
+        if (el.previousElementSibling) el.previousElementSibling.classList.remove('closed');
+      }
+      if (el.tagName === 'DETAILS') el.open = true;
+      el = el.parentElement;
+    }
+  }
+  window.addEventListener('hashchange', function () { openTo(location.hash.slice(1)); });
+  if (location.hash) openTo(location.hash.slice(1));
+
+  // 목차: 번호와 제목 모두 해당 섹션으로 이동 (접혀 있으면 먼저 펼침)
+  document.querySelectorAll('.toc li').forEach(function (li) {
+    var a = li.querySelector(':scope > a'), num = li.querySelector(':scope > .num');
+    if (!a || !num) return;
+    var na = document.createElement('a');
+    na.href = a.getAttribute('href'); na.textContent = num.textContent;
+    num.textContent = ''; num.appendChild(na);
+  });
+  document.querySelectorAll('.toc a').forEach(function (a) {
+    a.addEventListener('click', function () { openTo(a.getAttribute('href').slice(1)); });
+  });
+
+  // 섹션 제목의 번호를 누르면 목차로 돌아가기 (나무위키 방식)
+  document.querySelectorAll('h2.sec .n, h3.sec .n').forEach(function (n) {
+    var a = document.createElement('a');
+    a.href = '#toc'; a.title = 'Back to contents'; a.textContent = n.textContent;
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    n.textContent = ''; n.appendChild(a);
+  });
+  // 언어 전환: 지금 보고 있는 섹션(#해시)을 유지한 채 다른 언어 페이지로 이동
+  document.querySelectorAll('.lang-link').forEach(function (a) {
+    a.addEventListener('click', function () { a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+  });
+</script>
+</body>
+</html>

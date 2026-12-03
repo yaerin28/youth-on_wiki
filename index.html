@@ -316,6 +316,15 @@
     .grid-2 { grid-template-columns: 1fr; }
     .nav-tpl th { width: 74px; }
   }
+  /* ===== 언어 전환 (한국어 / English) ===== */
+  .lang-switch { margin-left: 12px; flex: none; display: flex; border: 1px solid rgba(255,255,255,.75); border-radius: 999px; overflow: hidden; font-size: 13px; }
+  .lang-switch a, .lang-switch span { padding: 3px 11px; color: #fff; text-decoration: none; }
+  .lang-switch a:hover { background: rgba(255,255,255,.18); text-decoration: none; }
+  .lang-switch .on { background: #fff; color: var(--wiki-green); font-weight: 700; }
+  @media (max-width: 860px) { .lang-switch { margin-left: auto; } }
+  /* 영어판 가사 번역 줄 */
+  .lyr .tr { color: var(--muted); font-size: 12.5px; font-weight: 400; }
+  .lyr-note { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 12px 0; }
 </style>
 </head>
 <body>
@@ -325,6 +334,7 @@
     <div class="wiki-logo">트리위키</div>
     <nav class="topnav"><span>최근 변경</span><span>최근 토론</span><span>특수 기능</span></nav>
     <div class="search">🔍 여기에서 검색</div>
+    <div class="lang-switch"><span class="on">한국어</span><a href="en.html" class="lang-link" hreflang="en">English</a></div>
   </div>
 </header>
 
@@ -1025,6 +1035,10 @@
     a.href = '#toc'; a.title = '목차로'; a.textContent = n.textContent;
     a.addEventListener('click', function (e) { e.stopPropagation(); });
     n.textContent = ''; n.appendChild(a);
+  });
+  // 언어 전환: 지금 보고 있는 섹션(#해시)을 유지한 채 다른 언어 페이지로 이동
+  document.querySelectorAll('.lang-link').forEach(function (a) {
+    a.addEventListener('click', function () { a.href = a.getAttribute('href').split('#')[0] + location.hash; });
   });
 </script>
 </body>
