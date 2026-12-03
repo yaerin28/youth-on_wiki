@@ -377,7 +377,7 @@
   <!-- ===== 정보 상자 ===== -->
   <aside class="infobox">
     <div class="infobox-head">
-      <img class="infobox-logo" src="images/logo_white.png" alt="YOUTH:ON 로고" onload="this.parentElement.classList.add('has-logo')" onerror="this.remove()">
+      <img class="infobox-logo" src="images/logo_white.png" width="2172" height="724" alt="YOUTH:ON 로고" onload="this.parentElement.classList.add('has-logo')" onerror="this.remove()">
       <div class="main">YOUTH:ON</div>
       <div class="sub">유스온 | ユースオン</div>
     </div>
@@ -521,7 +521,7 @@
 
     <h3 class="sec" id="s3-1"><span class="n">3.1.</span>로고<span class="edit">[편집]</span></h3>
     <div class="sec-body">
-      <figure class="logo-fig"><div class="ph logo-ph" data-file="images/logo_white.png"><img src="images/logo_white.png" alt="YOUTH:ON 로고" onerror="this.parentElement.classList.add('missing')"></div></figure>
+      <figure class="logo-fig"><div class="ph logo-ph" data-file="images/logo_white.png"><img src="images/logo_white.png" width="2172" height="724" alt="YOUTH:ON 로고" onerror="this.parentElement.classList.add('missing')"></div></figure>
       <p>공식 색인 낸터킷 브리즈 계열로 그룹명 YOUTH:ON을 표현한 로고. 'ON' 부분은 켜진 스위치 모양으로 디자인해, 꺼져 있던 청춘을 다시 켠다는 그룹명의 의미를 담았다. 로고를 감싸는 궤도 선과 반짝이는 별은 키워드인 '꿈'을 나타낸다.</p>
     </div>
 
@@ -1098,9 +1098,44 @@ Our youth is on!
     a.addEventListener('click', function (e) { e.stopPropagation(); });
     n.textContent = ''; n.appendChild(a);
   });
-  // 언어 전환: 지금 보고 있는 섹션(#해시)을 유지한 채 다른 언어 페이지로 이동
+  // 언어 전환: 주소의 #해시가 아니라 지금 화면에 보이는 섹션을 기준으로 다른 언어 페이지의 같은 섹션으로 이동
+  // (본문 링크를 한 번 누른 뒤 남아 있는 예전 해시로 튀지 않도록)
+  function currentSection() {
+    // 주소의 섹션 제목이 지금 화면 안에 보이면 그 섹션을 그대로 사용
+    var hashEl = location.hash && document.getElementById(location.hash.slice(1));
+    if (hashEl && hashEl.classList.contains('sec')) {
+      var r = hashEl.getBoundingClientRect();
+      if (r.top >= -10 && r.top < window.innerHeight * 0.6) return hashEl.id;
+    }
+    var cur = '';
+    document.querySelectorAll('h2.sec, h3.sec').forEach(function (h) {
+      if (h.offsetParent !== null && h.getBoundingClientRect().top <= 120) cur = h.id;
+    });
+    return cur;
+  }
+  // #해시로 들어왔을 때: 로고·글꼴이 늦게 로드되며 위치가 밀리므로, 사용자가 아직 스크롤하지 않았다면 다 로드된 뒤 다시 맞춤
+  var userMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (t) {
+    window.addEventListener(t, function () { userMoved = true; }, { passive: true, once: true });
+  });
+  function realign() {
+    if (userMoved || !location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    var html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    el.scrollIntoView();
+    html.style.scrollBehavior = prev;
+  }
+  window.addEventListener('load', function () {
+    realign();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(realign);
+  });
   document.querySelectorAll('.lang-link').forEach(function (a) {
-    a.addEventListener('click', function () { a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+    a.addEventListener('click', function () {
+      var id = currentSection();
+      a.href = a.getAttribute('href').split('#')[0] + (id ? '#' + id : '');
+    });
   });
 </script>
 </body>
